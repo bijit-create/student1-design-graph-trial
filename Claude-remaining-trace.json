@@ -1,0 +1,1848 @@
+{
+ "title": "Sitting 11 remaining screens — graph-guided learning design review (Claude)",
+ "inputs": [
+  "remaining-packet/Brief.txt",
+  "remaining-packet/graph.json",
+  "remaining-packet/screens.json",
+  "remaining-packet/screen-runtime.txt"
+ ],
+ "method": [
+  "Read graph.json navigation 1.1 (routing R01–R25, return_route).",
+  "Scripted digest and per-variant key check over item, slip and fresh for all 28 in-scope screens (103 entries, 101 answered, 0 inconsistent).",
+  "Shortcut sweep per group over first attempts.",
+  "Runtime excerpt read only at the routes these items use (decide6, stage6, judge, angle renderer).",
+  "Before/after re-scoring of qualifying and bypass attempts with the runtime's exact-match rule."
+ ],
+ "not_done": [
+  "No learner was observed; no learner records were read or produced.",
+  "The app was not run; journey-rules.js is absent so engine destinations are open.",
+  "No original file was modified; no network was used."
+ ],
+ "counts": {
+  "in_scope": 28,
+  "keep": 22,
+  "change": 3,
+  "pending": 3,
+  "context_only_not_judged": [
+   "s11-06",
+   "s11-07",
+   "s11-10",
+   "s11-13",
+   "s11-16",
+   "s11-19"
+  ]
+ },
+ "graph_nodes": {
+  "SK-RN-03": "Writes the integer that represents a quantity described in a daily-life situation, given the zero of that situation.",
+  "KI-RN-44": "A negative number represents a quantity in the opposite direction or sense to a positive one, measured from a stated zero.",
+  "KI-RN-07": "A fraction a/b is a of the b equal parts into which a whole is divided.",
+  "KI-RN-13": "Multiplying or dividing the numerator and denominator of a fraction by the same non-zero number gives an equivalent fraction.",
+  "SK-GE-04": "Finds an unknown angle where two straight lines cross from one given angle at the same crossing.",
+  "KI-GE-11": "Adjacent angles that together make a straight line add up to 180°.",
+  "KI-GE-10": "Where two straight lines cross, each pair of vertically opposite angles is equal.",
+  "KI-RN-12": "Equivalent fractions represent the same number."
+ },
+ "runtime_facts": {
+  "decide6_entry": "screen-runtime.txt:738 — every item with s6 is judged by decide6, before the TEACH role check, so held and probe items with s6 also route to slip/teach/fresh.",
+  "strict_equality": "screen-runtime.txt:763 — right = ans === it.answer (exact string or number match).",
+  "fraction_answer": "screen-runtime.txt:564 — a fraction entry is the string top + \"/\" + bottom.",
+  "unplanned_tag": "screen-runtime.txt:775 — an unplanned answer is tagged from planned wrong list, else \"other\" (angles), \"word or reference\" (non-number), \"opposite sign\" or \"distance\".",
+  "reply_line": "screen-runtime.txt:773 — reply is s6.responses[answer] if present, else s6.other.",
+  "first_wrong_to_slip": "screen-runtime.txt:785 — fallback route: a wrong first answer with s6.slip goes to the slip variant.",
+  "slip_wrong_to_teach": "screen-runtime.txt:786 — any other wrong answer (incl. a wrong slip) goes to the worked answer (s6-teach), then the fresh variant.",
+  "fresh_wrong_flag": "screen-runtime.txt:780-784 — a wrong fresh answer is flagged \"possible fault in the teaching\".",
+  "variant_cycle": "screen-runtime.txt:800-801 — slip/fresh lists are taken in order, index = times given today for the family; the first one given each day is index 0.",
+  "engine_unknown": "screen-runtime.txt:68,714-727 — from sitting 7 the JourneyRules engine (assets/journey-rules.js) can choose the destination; that file is not in the packet, so engine destinations stay open.",
+  "angle_pair_render": "screen-runtime.txt:409-415 — angle-pair draws an arm of length 190 only for the side named in picture.long, else 80; a picture without long draws equal arms. Comment: \"the one with the shorter arms is the bigger one\".",
+  "turn_step": "screen-runtime.txt:393,421 — the turn control moves 1° per press, clamped 10–170."
+ },
+ "groups": [
+  {
+   "id": "G1-sea-sign",
+   "name": "Sign convention from a stated zero (sea level)",
+   "members": [
+    "s11-01",
+    "s11-02",
+    "s11-03",
+    "s11-04",
+    "s11-05",
+    "s11-11",
+    "s11-15",
+    "s11-18",
+    "s11-21",
+    "s11-23",
+    "s11-30"
+   ],
+   "graph": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ],
+   "chain_judgement": "The held pair (01 below-negative, 02 flipped) opens the chain, 03 works one convention stated two ways, 04/11 ask the opposite side, then numeric items mix the default and the flipped convention. Scripted shortcut sweep over first attempts: \"copy the number\" passes 02,15,21 only; \"always negative\" passes 01,05,18,23 only; \"below means minus\" passes 01,05,18,21 only. No single shortcut passes the chain, so the chain separates rule use from these shortcuts. s11-30 (K5) supplies the sea-level referent the K4 words assume.",
+   "shortcut_sweep": {
+    "copy number": [
+     "s11-02",
+     "s11-15",
+     "s11-21"
+    ],
+    "always negative": [
+     "s11-01",
+     "s11-05",
+     "s11-18",
+     "s11-23"
+    ],
+    "below means minus": [
+     "s11-01",
+     "s11-05",
+     "s11-18",
+     "s11-21"
+    ]
+   }
+  },
+  {
+   "id": "G2-money-change",
+   "name": "Change versus end amount (gain/loss)",
+   "members": [
+    "s11-08",
+    "s11-09",
+    "s11-12",
+    "s11-14",
+    "s11-17",
+    "s11-20",
+    "s11-22"
+   ],
+   "graph": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ],
+   "chain_judgement": "Each change item is paired with an end-amount item on the same stem (09/12, 14/17, 20/22). Sweep: \"copy end amount\" passes only 12,17,22; \"end minus start\" passes 09,14,20; \"unsigned difference\" passes 09,20 and fails the loss item 14. Each change item plans the end, start, opposite-sign and added answers. The pairing distinguishes the two questions.",
+   "shortcut_sweep": {
+    "copy end amount": [
+     "s11-12",
+     "s11-17",
+     "s11-22"
+    ],
+    "end minus start": [
+     "s11-09",
+     "s11-14",
+     "s11-20"
+    ],
+    "unsigned difference": [
+     "s11-09",
+     "s11-20"
+    ]
+   }
+  },
+  {
+   "id": "G3-fraction-bars",
+   "name": "Naming, cutting and comparing fraction bars",
+   "members": [
+    "s11-24",
+    "s11-25",
+    "s11-26",
+    "s11-28"
+   ],
+   "graph": [
+    "KI-RN-07",
+    "KI-RN-13",
+    "KI-RN-12"
+   ],
+   "chain_judgement": "Name (24) → total parts after a cut (25) → coloured parts after a cut (26) → same amount? (28). Answer keys of all 15 answered variants match their pictures (scripted). Two variant-level defects found: 24 slip has a reducible answer, and 28 is all \"Yes\"."
+  },
+  {
+   "id": "G4-angles",
+   "name": "Angle size, turning, and angles at a crossing",
+   "members": [
+    "s11-27",
+    "s11-29",
+    "s11-31",
+    "s11-32",
+    "s11-33",
+    "s11-34"
+   ],
+   "graph": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ],
+   "chain_judgement": "Size as turn (27) and making a size (29) precede 180 − x arithmetic (31), the straight-line pair (32), the opposite angle (33) and the beside angle at a crossing (34). Sweep: \"copy the given angle\" passes 33 only; \"180 − given\" passes 32 and 34 only; so 32–34 together separate the beside and opposite rules from both shortcuts. All 37 answered angle variants are key-consistent. Defect: in 27 every picture pairs the bigger angle with the shorter arms.",
+   "shortcut_sweep": {
+    "copy given": [
+     "s11-33"
+    ],
+    "180 minus given": [
+     "s11-32",
+     "s11-34"
+    ]
+   }
+  }
+ ],
+ "screens": [
+  {
+   "id": "s11-01",
+   "n": 1,
+   "form": "K4",
+   "role": "held",
+   "family": "K4-words",
+   "disposition": "keep",
+   "observation": "Held: \"7 m below\", below stated negative; key −7; plans 7 (sign dropped) with a reply naming what 7 describes.",
+   "reason": "Default-convention baseline; the chain sweep shows it is not passed by \"copy the number\".",
+   "evidence": [
+    "screens.json in_scope[id=s11-01]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-02",
+   "n": 2,
+   "form": "K4",
+   "role": "held",
+   "family": "K4-flip",
+   "disposition": "keep",
+   "observation": "Held flip: \"In this question, heights below sea level are positive\"; key 3; plans −3 with a reply that reads −3 back under the stated convention.",
+   "reason": "Only first-attempt place where \"below means minus\" fails before teaching; it is what makes the held pair diagnostic.",
+   "evidence": [
+    "screens.json in_scope[id=s11-02]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-03",
+   "n": 3,
+   "form": "K4",
+   "role": "worked",
+   "family": "K4-one-side-below",
+   "disposition": "keep",
+   "observation": "Worked: the same fish (−5 m) written under \"below is negative\" and under \"above is positive\", with a sea picture (positive_side up).",
+   "reason": "Shows two wordings of one convention give one number; no answer collected, so nothing to distinguish.",
+   "evidence": [
+    "screens.json in_scope[id=s11-03]",
+    "worked screen: no answer key"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-04",
+   "n": 4,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-side",
+   "disposition": "keep",
+   "observation": "Choice positive/negative after \"above is positive\"; key negative; slip (°C) and fresh (floors) change the context but keep the structure.",
+   "reason": "\"Pick the word not stated\" coincides with the target rule (opposite side, opposite sign); the flips (02,15,23) separate rule use from word-matching at group level.",
+   "evidence": [
+    "screens.json in_scope[id=s11-04]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-05",
+   "n": 5,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-one-side-below",
+   "disposition": "keep",
+   "observation": "\"Above is positive\", crab 3 m below; key −3; plans 3; worked line derives the opposite side.",
+   "reason": "Requires inferring the unstated side; distinguished from \"copy the number\".",
+   "evidence": [
+    "screens.json in_scope[id=s11-05]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-08",
+   "n": 8,
+   "form": "K4",
+   "role": "worked",
+   "family": "K4-change",
+   "disposition": "keep",
+   "observation": "Worked: Mira 9 → 12; end amount 12; change 3 (gain).",
+   "reason": "Models both questions on one stem; the loss case is not modelled (see s11-14).",
+   "evidence": [
+    "screens.json in_scope[id=s11-08]",
+    "worked screen: no answer key"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-09",
+   "n": 9,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-change",
+   "disposition": "keep",
+   "observation": "Change, Asha 5 → 9; key 4; plans 9, 5, −4, 14 each with a reply naming what it describes.",
+   "reason": "The four planned answers cover the confusions the pairing is meant to expose.",
+   "evidence": [
+    "screens.json in_scope[id=s11-09]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-11",
+   "n": 11,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-side",
+   "disposition": "keep",
+   "observation": "Mirror of 04: \"below is negative\", asks above; key positive; slip floors, fresh °C.",
+   "reason": "Same reasoning as 04; mirrored direction avoids a fixed answer position.",
+   "evidence": [
+    "screens.json in_scope[id=s11-11]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-12",
+   "n": 12,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-end-amount",
+   "disposition": "keep",
+   "observation": "End amount on the 09 stem; key 9; plans 4 (change) and 5 (start).",
+   "reason": "The contrast item that makes \"change\" mean something; copying the end amount is the correct act here.",
+   "evidence": [
+    "screens.json in_scope[id=s11-12]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-14",
+   "n": 14,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-change",
+   "disposition": "pending",
+   "observation": "First loss: Ravi 10 → 6; key −4; plans 6, 10, 4, 16. The only model before it (08) is a gain; \"A loss is negative\" is stated in words only.",
+   "reason": "A probe is due: whether first answers of 4 here come from the unmodelled loss case. No learner record is supplied, so no failure is claimed.",
+   "evidence": [
+    "screens.json in_scope[id=s11-14]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_check",
+   "rule": "R07",
+   "trace_ref": "probe:P1-loss-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-15",
+   "n": 15,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-flip-below",
+   "disposition": "keep",
+   "observation": "Flip, fish 7 m below; key 7; plans −7 \"below means minus\".",
+   "reason": "Catches the main bypass of the chain (\"below means minus\").",
+   "evidence": [
+    "screens.json in_scope[id=s11-15]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-17",
+   "n": 17,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-end-amount",
+   "disposition": "keep",
+   "observation": "End amount on the 14 stem; key 6; plans −4 and 10.",
+   "reason": "Pairs with 14 to separate the questions on a loss.",
+   "evidence": [
+    "screens.json in_scope[id=s11-17]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-18",
+   "n": 18,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-one-side-below",
+   "disposition": "keep",
+   "observation": "\"Above is positive\", fish 8 m below; key −8; plans 8.",
+   "reason": "Repeat of 05 with a new number; slip/fresh also key-consistent.",
+   "evidence": [
+    "screens.json in_scope[id=s11-18]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-20",
+   "n": 20,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-no-change",
+   "disposition": "keep",
+   "observation": "No change: Mira 8 → 8; key 0; plans 8, −8, 16.",
+   "reason": "Zero case; \"unsigned difference\" and \"end minus start\" both give 0, so it adds the zero meaning rather than sign evidence.",
+   "evidence": [
+    "screens.json in_scope[id=s11-20]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-21",
+   "n": 21,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-one-side-above",
+   "disposition": "keep",
+   "observation": "\"Below is negative\", bird 6 m above; key 6; plans −6 (minus added).",
+   "reason": "Separates \"always negative\" from rule use.",
+   "evidence": [
+    "screens.json in_scope[id=s11-21]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-22",
+   "n": 22,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-end-amount",
+   "disposition": "keep",
+   "observation": "End amount on the 20 stem; key 8; plans 0.",
+   "reason": "Completes the third pair.",
+   "evidence": [
+    "screens.json in_scope[id=s11-22]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G2-money-change",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G2-money-change",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-23",
+   "n": 23,
+   "form": "K4",
+   "role": "alone",
+   "family": "K4-flip-above",
+   "disposition": "pending",
+   "observation": "Flip-above: \"below is positive\", bird 2 m above; key −2; plans 2. No in-scope worked screen models a flipped convention (03 models only the default); the flip is first taught by the s6 worked line after an error.",
+   "reason": "A learner check is due: whether first answers of 2 on 15/23 come from the double reversal or from the missing model. This is a probe to run, not an observed failure.",
+   "evidence": [
+    "screens.json in_scope[id=s11-23]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_check",
+   "rule": "R07",
+   "trace_ref": "probe:P2-flip-above",
+   "graph_nodes": [
+    "SK-RN-03",
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-24",
+   "n": 24,
+   "form": "R1",
+   "role": "held",
+   "family": "R1-name",
+   "disposition": "change",
+   "observation": "Held R1 \"What fraction of the bar is coloured?\" 3/8. Its slip variant shows 2 of 6 parts coloured with key \"2/6\"; the runtime scores fractions by exact string, so the true answer \"1/3\" is scored wrong, gets the reply \"2/6 of the bar is coloured.\" and is routed to the worked answer.",
+   "reason": "Proven from item data plus runtime:563-564,763,785-786: the screen treats a correct value as an error. Smallest fix uses the same fraction entry and exact check: a slip whose fraction cannot be reduced.",
+   "evidence": [
+    "screens.json in_scope[id=s11-24]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:564 — a fraction entry is the string top + \"/\" + bottom.",
+    "screen-runtime.txt:763 — right = ans === it.answer (exact string or number match).",
+    "screen-runtime.txt:786 — any other wrong answer (incl. a wrong slip) goes to the worked answer (s6-teach), then the fresh variant."
+   ],
+   "group": "G3-fraction-bars",
+   "work_node": "work_revise",
+   "rule": "R05",
+   "trace_ref": "change:C1",
+   "graph_nodes": [
+    "KI-RN-07"
+   ]
+  },
+  {
+   "id": "s11-25",
+   "n": 25,
+   "form": "R6",
+   "role": "alone",
+   "family": "R6-parts",
+   "disposition": "keep",
+   "observation": "R6 parts after a cut: 4 parts, each cut into 3; key 12; plans 7 (added), 4 (not cut), 3 (one part only).",
+   "reason": "Keys of item, slip (5×2) and fresh (3×3) match the pictures; the planned answers are the expected wrong operations.",
+   "evidence": [
+    "screens.json in_scope[id=s11-25]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G3-fraction-bars",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G3-fraction-bars",
+   "graph_nodes": [
+    "KI-RN-13"
+   ]
+  },
+  {
+   "id": "s11-26",
+   "n": 26,
+   "form": "R6",
+   "role": "alone",
+   "family": "R6-coloured",
+   "disposition": "pending",
+   "observation": "R6 coloured parts after a cut: 3 of 4 coloured, cut into 2; key 6; plans 5, 3, 2. Not planned: 8, the total parts after the cut, which is exactly what the previous screen (25) asked. Under the runtime it would get tag \"distance\" and the reply \"After the cut, 6 parts are coloured.\"",
+   "reason": "A learner check is due on whether 8 occurs. If it does, a bounded Revise (add 8 as a planned wrong answer with its own reply) uses the existing number evidence. Recorded as a proposal only, not a change.",
+   "evidence": [
+    "screens.json in_scope[id=s11-26]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:775 — an unplanned answer is tagged from planned wrong list, else \"other\" (angles), \"word or reference\" (non-number), \"opposite sign\" or \"distance\".",
+    "screen-runtime.txt:773 — reply is s6.responses[answer] if present, else s6.other."
+   ],
+   "group": "G3-fraction-bars",
+   "work_node": "work_check",
+   "rule": "R07",
+   "trace_ref": "probe:P3-carryover-8",
+   "graph_nodes": [
+    "KI-RN-13"
+   ]
+  },
+  {
+   "id": "s11-27",
+   "n": 27,
+   "form": "A1",
+   "role": "probe",
+   "family": "A1-size",
+   "disposition": "change",
+   "observation": "Probe A1 \"Which angle has the greater size, A or B?\" 40° (long arms) vs 110°. In the item and all 5 variants the bigger angle has the shorter arms; the renderer comment states this as the rule; every worked line ends \"though the arms of … are shorter\".",
+   "reason": "Proven from item data plus runtime:409-415: \"choose the shorter arms\" passes every screen this family can show, the same as judging the turn. Smallest fix uses the existing A/B choice and the renderer's existing equal-arm drawing: make the first fresh picture equal-armed and one later fresh congruent.",
+   "evidence": [
+    "screens.json in_scope[id=s11-27]",
+    "6 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:409-415 — angle-pair draws an arm of length 190 only for the side named in picture.long, else 80; a picture without long draws equal arms. Comment: \"the one with the shorter arms is the bigger one\".",
+    "screen-runtime.txt:800-801 — slip/fresh lists are taken in order, index = times given today for the family; the first one given each day is index 0."
+   ],
+   "group": "G4-angles",
+   "work_node": "work_revise",
+   "rule": "R05",
+   "trace_ref": "change:C2",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  },
+  {
+   "id": "s11-28",
+   "n": 28,
+   "form": "R4",
+   "role": "held",
+   "family": "R4-same",
+   "disposition": "change",
+   "observation": "Held R4 \"Is the same amount of each bar coloured?\" 1/3 vs 2/6. The item, slip (1/2 vs 3/6) and fresh (1/4 vs 2/8) are all \"Yes\". After a wrong \"No\" the reply says the coloured parts \"end at the same place\", and the slip asks the same question with the same answer again.",
+   "reason": "Proven from item data: \"always Yes\" and \"switch to Yes after the reply\" pass every variant, the same as comparing amounts. The smallest fix keeps Yes/No and the two-bar picture: a slip whose answer is No, with equal coloured counts so \"counts compared\" also fails.",
+   "evidence": [
+    "screens.json in_scope[id=s11-28]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:785 — fallback route: a wrong first answer with s6.slip goes to the slip variant."
+   ],
+   "group": "G3-fraction-bars",
+   "work_node": "work_revise",
+   "rule": "R05",
+   "trace_ref": "change:C3",
+   "graph_nodes": [
+    "KI-RN-12"
+   ]
+  },
+  {
+   "id": "s11-29",
+   "n": 29,
+   "form": "A2",
+   "role": "probe",
+   "family": "A2-turn",
+   "disposition": "keep",
+   "observation": "Turn the blue line from 30° so the marked angle is 60°; explicit \"I have finished turning\"; other reply names the made size.",
+   "reason": "The turn control steps 1°, reads its size, and checks it exactly; slip/fresh start points vary (30,40,60,20) so a fixed number of presses fails.",
+   "evidence": [
+    "screens.json in_scope[id=s11-29]",
+    "7 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:393,421 — the turn control moves 1° per press, clamped 10–170."
+   ],
+   "group": "G4-angles",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G4-angles",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  },
+  {
+   "id": "s11-30",
+   "n": 30,
+   "form": "K5",
+   "role": "held",
+   "family": "K5-below",
+   "disposition": "keep",
+   "observation": "Picture choice \"Tap the animal that is below sea level\" on a mirrored sea picture; slip is the unmirrored picture (inherits words and key); fresh asks \"above\" → Bird; replies for Bird, Fish and the sea-level line.",
+   "reason": "The mirror moves the fish so position cannot be memorised; the slip object only overrides the picture, so it renders with the item words (checked: no empty words).",
+   "evidence": [
+    "screens.json in_scope[id=s11-30]",
+    "3 answered variant(s) (item+slip+fresh) key-consistent by script",
+    "screen-runtime.txt:800-802 (stage6 merges the slip object onto a clone of the item)"
+   ],
+   "group": "G1-sea-sign",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G1-sea-sign",
+   "graph_nodes": [
+    "KI-RN-44"
+   ]
+  },
+  {
+   "id": "s11-31",
+   "n": 31,
+   "form": "A3",
+   "role": "probe",
+   "family": "A3-subtract",
+   "disposition": "keep",
+   "observation": "Bare 180 − 105 = 75 with no minus key; slip/fresh vary the subtrahend.",
+   "reason": "Arithmetic prerequisite for 32/34; keys consistent; no planned wrongs needed for a probe.",
+   "evidence": [
+    "screens.json in_scope[id=s11-31]",
+    "7 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G4-angles",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G4-angles",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  },
+  {
+   "id": "s11-32",
+   "n": 32,
+   "form": "A4",
+   "role": "probe",
+   "family": "A4-line",
+   "disposition": "keep",
+   "observation": "Straight line 115° + ? ; key 65; plans 115 (copied); hold keeps the reveal off for 115.",
+   "reason": "\"Copy given\" fails; 180 − given succeeds; distinguishes the straight-line rule from copying.",
+   "evidence": [
+    "screens.json in_scope[id=s11-32]",
+    "7 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G4-angles",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G4-angles",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  },
+  {
+   "id": "s11-33",
+   "n": 33,
+   "form": "A5",
+   "role": "probe",
+   "family": "A5-opposite",
+   "disposition": "keep",
+   "observation": "Crossing: orange angle opposite 72°; key 72; plans 108 (beside for opposite).",
+   "reason": "Copying the given passes this screen, but 32 and 34 fail copying, and 108 catches the beside rule used for opposite, so the chain separates it. Recorded as a group limit, not a change.",
+   "evidence": [
+    "screens.json in_scope[id=s11-33]",
+    "7 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G4-angles",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G4-angles",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  },
+  {
+   "id": "s11-34",
+   "n": 34,
+   "form": "A6",
+   "role": "probe",
+   "family": "A6-beside",
+   "disposition": "keep",
+   "observation": "Crossing: purple angle beside 85°; key 95; plans 85 (copied) and 5 (quarter turn).",
+   "reason": "Completes the opposite/beside contrast with 33.",
+   "evidence": [
+    "screens.json in_scope[id=s11-34]",
+    "7 answered variant(s) (item+slip+fresh) key-consistent by script"
+   ],
+   "group": "G4-angles",
+   "work_node": "work_deliver",
+   "rule": "R08",
+   "trace_ref": "visit:G4-angles",
+   "graph_nodes": [
+    "SK-GE-04",
+    "KI-GE-11",
+    "KI-GE-10"
+   ]
+  }
+ ],
+ "visits": [
+  {
+   "id": "visit:entry",
+   "scope": "Sitting 11, 28 in_scope screens",
+   "revision": "screens.json as supplied (no version field); graph navigation 1.1 / file 2.1",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "unknown",
+    "finding": "unknown",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "specified",
+    "check": "due"
+   },
+   "state_evidence": {
+    "target": "Brief.txt: \"a runnable offline preview for each proposed screen change\"",
+    "goal": "Brief.txt: bounded review, per-screen disposition, evidence and graph route",
+    "fit": "no inspection yet",
+    "finding": "Brief.txt: no learner records or walkthroughs; existing feedback not yet located",
+    "sequence": "screens.json sitting_order gives the 34-screen order",
+    "concept": "screens are authored specs (form specified)",
+    "form": "screens.json items carry words, picture, control, answer, replies",
+    "check": "Brief asks for disposition evidence per screen"
+   },
+   "rule_id": "R06",
+   "node": "work_inspect",
+   "basis": "finding is unknown: no item had been inspected.",
+   "artifact": "scripted digest + consistency check over 103 item/slip/fresh entries (101 answered, 0 inconsistent) + shortcut sweep",
+   "outcome": "completed",
+   "next_node": "per-group visits",
+   "next_triggers": [
+    "Each group re-assessed with its own finding value from the inspection."
+   ]
+  },
+  {
+   "id": "visit:G1-sea-sign",
+   "scope": "Sign convention from a stated zero (sea level)",
+   "revision": "as supplied",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "none",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "specified",
+    "check": "due"
+   },
+   "state_evidence": {
+    "finding": "no proven issue in item data or runtime use",
+    "fit": "all members key-consistent (script)",
+    "sequence": "The held pair (01 below-negative, 02 flipped) opens the chain, 03 works one convention stated two ways, 04/11 ask the opposite side, then numeric items mix the default and the flipped convention. Scri…",
+    "check": "pending probes: P2-flip-above"
+   },
+   "rule_id": "R07",
+   "node": "work_check",
+   "basis": "Screens meet the criterion on the data; one learner observation is due before a change could be justified.",
+   "artifact": "screens[] entries for s11-01, s11-02, s11-03, s11-04, s11-05, s11-11, s11-15, s11-18, s11-21, s11-23, s11-30",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "P2-flip-above: Record first answers on s11-02, 15 and 23. If 2 occurs on 23 while 15 is right, the double reversal is the issue (consider a worked flip). If 15 also fails, the flip convention lacks a model (R03 sequence_gap)."
+   ]
+  },
+  {
+   "id": "visit:G2-money-change",
+   "scope": "Change versus end amount (gain/loss)",
+   "revision": "as supplied",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "none",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "specified",
+    "check": "due"
+   },
+   "state_evidence": {
+    "finding": "no proven issue in item data or runtime use",
+    "fit": "all members key-consistent (script)",
+    "sequence": "Each change item is paired with an end-amount item on the same stem (09/12, 14/17, 20/22). Sweep: \"copy end amount\" passes only 12,17,22; \"end minus start\" passes 09,14,20; \"unsigned difference\" passe…",
+    "check": "pending probes: P1-loss-change"
+   },
+   "rule_id": "R07",
+   "node": "work_check",
+   "basis": "Screens meet the criterion on the data; one learner observation is due before a change could be justified.",
+   "artifact": "screens[] entries for s11-08, s11-09, s11-12, s11-14, s11-17, s11-20, s11-22",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "P1-loss-change: Record first answers on s11-14 alongside s11-09. If 4 (or 6/10) occurs on 14 while 09 is right, the next node is work_revise or work_canvas (missing loss model). If 14 is right, keep."
+   ]
+  },
+  {
+   "id": "visit:G3-fraction-bars",
+   "scope": "Naming, cutting and comparing fraction bars",
+   "revision": "as supplied",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "local_mismatch",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "specified",
+    "check": "due"
+   },
+   "state_evidence": {
+    "finding": "C1 s11-24: Slip bar: 6 equal parts, 2 coloured, key \"2/6\". Entry 1/3 → string \"1/3\" ≠ \"2/6\" → right=false, tag \"word or reference\",…; C3 s11-28: Item 1/3 vs 2/6, slip 1/2 vs 3/6, fresh 1/4 vs 2/8: all \"Yes\". After a wrong \"No\" the learner reads that the coloured pa…",
+    "fit": "all screens present and key-consistent",
+    "check": "brief requires a runnable preview of each change"
+   },
+   "rule_id": "R05",
+   "node": "work_revise",
+   "basis": "A bounded data patch using the existing response and evidence separates the qualifying attempt from the bypass (return_route.revise).",
+   "return_route_probe": {
+    "C1": "Before: the screen separates the two misconceptions, but it also scores the true name 1/3 as an error. After: 2/5 has no lower-terms name, so every true name a 5-part count gives is the key, and both misconceptions still fail.",
+    "C3": "Before: \"always Yes\" and \"switch to Yes\" are right on every screen; only the counts-compared misconception fails. After: the slip fails \"always Yes\", \"switch to Yes\" and \"counts compared\" at once, and comparing where the coloured parts end is still right."
+   },
+   "artifact": "Claude-remaining-preview.html options s11-24, s11-28",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "work_check (R07: fit met, check due) once a learner or reviewer runs the after screen; scripted re-scoring already passed.",
+    "P3-carryover-8: Record first answers on s11-26. If 8 occurs, add 8 as a planned wrong answer: \"You wrote 8. 8 is all the parts after the cut. The question asks how many are coloured.\" (Revise, R05)."
+   ]
+  },
+  {
+   "id": "visit:C1-after",
+   "scope": "s11-24 s6.slip (shown after a wrong first answer in the fallback route)",
+   "revision": "C1 proposed (preview)",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "none",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "usable",
+    "check": "due"
+   },
+   "state_evidence": {
+    "fit": "after data + runnable preview exist",
+    "finding": "scripted re-scoring: bypass no longer scored right (see change)",
+    "form": "preview option s11-24",
+    "check": "learner/reviewer run of the after screen not done"
+   },
+   "rule_id": "R07",
+   "node": "work_check",
+   "basis": "The after version can be tried; the remaining check needs a human run.",
+   "artifact": "Claude-remaining-trace.json changes[C1] + preview",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "Pass: the after screen is answered as keyed by a learner who compares (and the bypass fails) → R08 work_deliver.",
+    "Fail on wording or picture → R05 again.",
+    "The real page was not run: the built copy and journey-rules.js are not in the packet."
+   ]
+  },
+  {
+   "id": "visit:C3-after",
+   "scope": "s11-28 s6.slip (the check reached after a wrong first answer)",
+   "revision": "C3 proposed (preview)",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "none",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "usable",
+    "check": "due"
+   },
+   "state_evidence": {
+    "fit": "after data + runnable preview exist",
+    "finding": "scripted re-scoring: bypass no longer scored right (see change)",
+    "form": "preview option s11-28",
+    "check": "learner/reviewer run of the after screen not done"
+   },
+   "rule_id": "R07",
+   "node": "work_check",
+   "basis": "The after version can be tried; the remaining check needs a human run.",
+   "artifact": "Claude-remaining-trace.json changes[C3] + preview",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "Pass: the after screen is answered as keyed by a learner who compares (and the bypass fails) → R08 work_deliver.",
+    "Fail on wording or picture → R05 again.",
+    "The first attempt is unchanged (see residual)."
+   ]
+  },
+  {
+   "id": "visit:G4-angles",
+   "scope": "Angle size, turning, and angles at a crossing",
+   "revision": "as supplied",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "local_mismatch",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "specified",
+    "check": "due"
+   },
+   "state_evidence": {
+    "finding": "C2 s11-27: All 6 pictures (item, slip[0..1], fresh[0..2]) give the bigger angle the shorter arms; every worked line ends \"though th…",
+    "fit": "all screens present and key-consistent",
+    "check": "brief requires a runnable preview of each change"
+   },
+   "rule_id": "R05",
+   "node": "work_revise",
+   "basis": "A bounded data patch using the existing response and evidence separates the qualifying attempt from the bypass (return_route.revise).",
+   "return_route_probe": {
+    "C2": "Before: on every fresh picture \"shorter arms\" scores right. After: on fresh[0] arm length gives no signal, so only judging the turn is reliably right; on fresh[2] \"shorter arms\" scores wrong. The original misconception still fails on the item, the slips and fresh[1]."
+   },
+   "artifact": "Claude-remaining-preview.html options s11-27",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "work_check (R07: fit met, check due) once a learner or reviewer runs the after screen; scripted re-scoring already passed."
+   ]
+  },
+  {
+   "id": "visit:C2-after",
+   "scope": "s11-27 s6.fresh[0] and s6.fresh[2] pictures (and their worked lines)",
+   "revision": "C2 proposed (preview)",
+   "state": {
+    "target": "prototype",
+    "goal": "clear",
+    "fit": "met",
+    "finding": "none",
+    "sequence": "sufficient",
+    "concept": "selected",
+    "form": "usable",
+    "check": "due"
+   },
+   "state_evidence": {
+    "fit": "after data + runnable preview exist",
+    "finding": "scripted re-scoring: bypass no longer scored right (see change)",
+    "form": "preview option s11-27",
+    "check": "learner/reviewer run of the after screen not done"
+   },
+   "rule_id": "R07",
+   "node": "work_check",
+   "basis": "The after version can be tried; the remaining check needs a human run.",
+   "artifact": "Claude-remaining-trace.json changes[C2] + preview",
+   "outcome": "pending_evidence",
+   "next_node": null,
+   "next_triggers": [
+    "Pass: the after screen is answered as keyed by a learner who compares (and the bypass fails) → R08 work_deliver.",
+    "Fail on wording or picture → R05 again.",
+    "A two-way choice still allows a 50% guess on any single screen; neither version can rule out guessing on one answer."
+   ]
+  }
+ ],
+ "changes": [
+  {
+   "id": "C1",
+   "screen_id": "s11-24",
+   "class": "proven",
+   "route": "Revise",
+   "finding": "local_mismatch",
+   "rule": "R05",
+   "node": "work_revise",
+   "scope": "s11-24 s6.slip (shown after a wrong first answer in the fallback route)",
+   "criterion": "KI-RN-07: a/b names a of b equal parts; a true name of the coloured part is not treated as an error.",
+   "before_behavior": "Slip bar: 6 equal parts, 2 coloured, key \"2/6\". Entry 1/3 → string \"1/3\" ≠ \"2/6\" → right=false, tag \"word or reference\", reply \"2/6 of the bar is coloured.\", then the worked answer of the 3/8 item and the fresh 4/7.",
+   "after_behavior": "Slip bar: 5 equal parts, 2 coloured, key \"2/5\"; planned 2/3 (coloured over not coloured) and 5/2 (swapped) with their replies; worked \"The bar has 5 equal parts. 2 of them are coloured. 2/5 of the bar is coloured.\"",
+   "before_data": {
+    "picture": {
+     "kind": "bar",
+     "parts": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "coloured": [
+      0,
+      1
+     ]
+    },
+    "words": [
+     "What fraction of the bar is coloured?"
+    ],
+    "answer": "2/6",
+    "reply": {
+     "line": "2/6 of the bar is coloured."
+    },
+    "wrong": [
+     {
+      "answer": "2/4",
+      "tag": "coloured over not coloured",
+      "describes": "coloured parts against parts not coloured",
+      "reply": "You wrote 2/4. 2 parts are coloured and 4 are not. The bar has 6 equal parts.",
+      "could_fit": [
+       "missing knowledge item",
+       "conceptual discrimination"
+      ]
+     },
+     {
+      "answer": "6/2",
+      "tag": "numbers swapped",
+      "describes": "the parts in all over the parts coloured",
+      "reply": "You wrote 6/2. The bottom number is the number of equal parts. The top number is the number coloured.",
+      "could_fit": [
+       "missing knowledge item",
+       "conceptual discrimination"
+      ]
+     }
+    ],
+    "s6": {
+     "responses": {
+      "2/6": "2/6 of the bar is coloured.",
+      "2/4": "You wrote 2/4. 2 parts are coloured and 4 are not. The bar has 6 equal parts.",
+      "6/2": "You wrote 6/2. The bottom number is the number of equal parts. The top number is the number coloured."
+     },
+     "other": "2/6 of the bar is coloured.",
+     "supported": false,
+     "worked": "The bar has 6 equal parts. 2 of them are coloured. 2/6 of the bar is coloured."
+    }
+   },
+   "after_data": {
+    "picture": {
+     "kind": "bar",
+     "parts": [
+      1,
+      1,
+      1,
+      1,
+      1
+     ],
+     "coloured": [
+      0,
+      1
+     ]
+    },
+    "answer": "2/5",
+    "reply": {
+     "line": "2/5 of the bar is coloured."
+    },
+    "wrong": [
+     {
+      "answer": "2/3",
+      "tag": "coloured over not coloured",
+      "describes": "coloured parts against parts not coloured",
+      "reply": "You wrote 2/3. 2 parts are coloured and 3 are not. The bar has 5 equal parts.",
+      "could_fit": [
+       "missing knowledge item",
+       "conceptual discrimination"
+      ]
+     },
+     {
+      "answer": "5/2",
+      "tag": "numbers swapped",
+      "describes": "the parts in all over the parts coloured",
+      "reply": "You wrote 5/2. The bottom number is the number of equal parts. The top number is the number coloured.",
+      "could_fit": [
+       "missing knowledge item",
+       "conceptual discrimination"
+      ]
+     }
+    ],
+    "s6": {
+     "responses": {
+      "2/5": "2/5 of the bar is coloured.",
+      "2/3": "You wrote 2/3. 2 parts are coloured and 3 are not. The bar has 5 equal parts.",
+      "5/2": "You wrote 5/2. The bottom number is the number of equal parts. The top number is the number coloured."
+     },
+     "other": "2/5 of the bar is coloured.",
+     "supported": false,
+     "worked": "The bar has 5 equal parts. 2 of them are coloured. 2/5 of the bar is coloured."
+    }
+   },
+   "attempts_distinguished": {
+    "before": [
+     {
+      "attempt": "2/6",
+      "kind": "qualifying: counts the parts",
+      "scored_right": true
+     },
+     {
+      "attempt": "1/3",
+      "kind": "qualifying: true equivalent name",
+      "scored_right": false
+     },
+     {
+      "attempt": "2/4",
+      "kind": "misconception: coloured over not coloured",
+      "scored_right": false
+     },
+     {
+      "attempt": "6/2",
+      "kind": "misconception: swapped",
+      "scored_right": false
+     }
+    ],
+    "after": [
+     {
+      "attempt": "2/5",
+      "kind": "qualifying: counts the parts",
+      "scored_right": true
+     },
+     {
+      "attempt": "2/3",
+      "kind": "misconception: coloured over not coloured",
+      "scored_right": false
+     },
+     {
+      "attempt": "5/2",
+      "kind": "misconception: swapped",
+      "scored_right": false
+     }
+    ],
+    "reading": "Before: the screen separates the two misconceptions, but it also scores the true name 1/3 as an error. After: 2/5 has no lower-terms name, so every true name a 5-part count gives is the key, and both misconceptions still fail."
+   },
+   "smallest_fix_uses_existing_evidence": true,
+   "why_not_ideate": "Same fraction entry, same exact check, same reply map; only the variant's numbers change. Accepting equivalents in runtime was considered and not chosen: it is a runtime change and would accept 4/12-type entries on later R1 items without evidence they come from counting.",
+   "evidence": [
+    "screens.json in_scope[id=s11-24].s6.slip",
+    "screen-runtime.txt:564 — a fraction entry is the string top + \"/\" + bottom.",
+    "screen-runtime.txt:763 — right = ans === it.answer (exact string or number match).",
+    "screen-runtime.txt:775 — an unplanned answer is tagged from planned wrong list, else \"other\" (angles), \"word or reference\" (non-number), \"opposite sign\" or \"distance\".",
+    "screen-runtime.txt:786 — any other wrong answer (incl. a wrong slip) goes to the worked answer (s6-teach), then the fresh variant.",
+    "graph KI-RN-07"
+   ],
+   "verification": "Scripted: answer keys recomputed from the after picture (2 coloured / 5 parts = \"2/5\"); attempts re-scored with the runtime's exact-match rule (table above). Preview renders the after slip with an explicit Check button.",
+   "verification_limits": [
+    "The real page was not run: the built copy and journey-rules.js are not in the packet.",
+    "Under the engine (sitting ≥7) the slip is reached only if the engine returns descriptive-reply-then-one-fresh-slip-check; that destination is not established here.",
+    "No learner observation: how often 1/3 is written is unknown; the defect is in how the screen scores it, not an observed failure."
+   ],
+   "preview_option": "s11-24"
+  },
+  {
+   "id": "C2",
+   "screen_id": "s11-27",
+   "class": "proven",
+   "route": "Revise",
+   "finding": "local_mismatch",
+   "rule": "R05",
+   "node": "work_revise",
+   "scope": "s11-27 s6.fresh[0] and s6.fresh[2] pictures (and their worked lines)",
+   "criterion": "KI-GE-11/10 prerequisite in this probe: size of an angle is the turn between its arms, not arm length.",
+   "before_behavior": "All 6 pictures (item, slip[0..1], fresh[0..2]) give the bigger angle the shorter arms; every worked line ends \"though the arms of … are shorter\". A learner who learns \"pick the shorter arms\" from the worked line passes the post-teaching fresh, exactly like one who judges the turn.",
+   "after_behavior": "fresh[0] (the first fresh given each day) draws equal arms: picture {a:140, b:60} with no \"long\", key A. fresh[2] draws the bigger angle with the longer arms: {a:150, b:70, long:\"a\"}, key A. Item, slips and fresh[1] are unchanged, so the conflict case that exposes \"longer arms bigger\" stays.",
+   "before_data": [
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 140,
+      "b": 60,
+      "long": "b"
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "A",
+     "reply": {
+      "line": "Angle A has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "B",
+       "tag": "longer arms bigger",
+       "describes": "the angle with the longer arms",
+       "reply": "Angle A has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "missing knowledge item"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle A has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 140°. Angle B is 60°. Angle A has the greater size, though the arms of angle A are shorter."
+     }
+    },
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 30,
+      "b": 80,
+      "long": "a"
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "B",
+     "reply": {
+      "line": "Angle B has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "A",
+       "tag": "longer arms bigger",
+       "describes": "the angle with the longer arms",
+       "reply": "Angle B has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "missing knowledge item"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle B has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 30°. Angle B is 80°. Angle B has the greater size, though the arms of angle B are shorter."
+     }
+    },
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 150,
+      "b": 70,
+      "long": "b"
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "A",
+     "reply": {
+      "line": "Angle A has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "B",
+       "tag": "longer arms bigger",
+       "describes": "the angle with the longer arms",
+       "reply": "Angle A has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "missing knowledge item"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle A has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 150°. Angle B is 70°. Angle A has the greater size, though the arms of angle A are shorter."
+     }
+    }
+   ],
+   "after_data": [
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 140,
+      "b": 60
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "A",
+     "reply": {
+      "line": "Angle A has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "B",
+       "tag": "other",
+       "describes": "the angle that has turned less",
+       "reply": "Angle A has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "missing knowledge item"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle A has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 140°. Angle B is 60°. The arms are the same length. Angle A has the greater size."
+     }
+    },
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 30,
+      "b": 80,
+      "long": "a"
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "B",
+     "reply": {
+      "line": "Angle B has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "A",
+       "tag": "longer arms bigger",
+       "describes": "the angle with the longer arms",
+       "reply": "Angle B has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "missing knowledge item"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle B has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 30°. Angle B is 80°. Angle B has the greater size, though the arms of angle B are shorter."
+     }
+    },
+    {
+     "picture": {
+      "kind": "angle-pair",
+      "a": 150,
+      "b": 70,
+      "long": "a"
+     },
+     "words": [
+      "Which angle has the greater size, A or B?",
+      "The size of an angle is how far one arm has turned from the other."
+     ],
+     "answer": "A",
+     "reply": {
+      "line": "Angle A has the greater size."
+     },
+     "wrong": [
+      {
+       "answer": "B",
+       "tag": "shorter arms bigger",
+       "describes": "the angle with the shorter arms",
+       "reply": "Angle A has the greater size.",
+       "could_fit": [
+        "conceptual discrimination",
+        "pressed before reading"
+       ]
+      }
+     ],
+     "s6": {
+      "context": "angle",
+      "responses": {},
+      "other": "Angle A has the greater size.",
+      "hold": [
+       "A",
+       "B"
+      ],
+      "worked": "Angle A is 150°. Angle B is 70°. Angle A has the greater size, and its arms are also longer. The size is the turn, not the arms."
+     }
+    }
+   ],
+   "attempts_distinguished": {
+    "before": [
+     {
+      "variant": "fresh[0]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 140,
+       "b": 60,
+       "long": "b"
+      },
+      "key": "A",
+      "judge_turn": true,
+      "shorter_arms_rule": true,
+      "longer_arms_misconception": false
+     },
+     {
+      "variant": "fresh[1]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 30,
+       "b": 80,
+       "long": "a"
+      },
+      "key": "B",
+      "judge_turn": true,
+      "shorter_arms_rule": true,
+      "longer_arms_misconception": false
+     },
+     {
+      "variant": "fresh[2]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 150,
+       "b": 70,
+       "long": "b"
+      },
+      "key": "A",
+      "judge_turn": true,
+      "shorter_arms_rule": true,
+      "longer_arms_misconception": false
+     }
+    ],
+    "after": [
+     {
+      "variant": "fresh[0]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 140,
+       "b": 60
+      },
+      "key": "A",
+      "judge_turn": true,
+      "shorter_arms_rule": "no signal (equal arms): chance",
+      "longer_arms_misconception": "no signal (equal arms): chance"
+     },
+     {
+      "variant": "fresh[1]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 30,
+       "b": 80,
+       "long": "a"
+      },
+      "key": "B",
+      "judge_turn": true,
+      "shorter_arms_rule": true,
+      "longer_arms_misconception": false
+     },
+     {
+      "variant": "fresh[2]",
+      "picture": {
+       "kind": "angle-pair",
+       "a": 150,
+       "b": 70,
+       "long": "a"
+      },
+      "key": "A",
+      "judge_turn": true,
+      "shorter_arms_rule": false,
+      "longer_arms_misconception": true
+     }
+    ],
+    "reading": "Before: on every fresh picture \"shorter arms\" scores right. After: on fresh[0] arm length gives no signal, so only judging the turn is reliably right; on fresh[2] \"shorter arms\" scores wrong. The original misconception still fails on the item, the slips and fresh[1]."
+   },
+   "smallest_fix_uses_existing_evidence": true,
+   "why_not_ideate": "The A/B choice and the angle-pair picture stay; the renderer already draws equal arms when \"long\" is absent (runtime:411). The first-attempt item is unchanged.",
+   "evidence": [
+    "screens.json in_scope[id=s11-27] picture, s6.slip, s6.fresh",
+    "screen-runtime.txt:409-415 — angle-pair draws an arm of length 190 only for the side named in picture.long, else 80; a picture without long draws equal arms. Comment: \"the one with the shorter arms is the bigger one\".",
+    "screen-runtime.txt:800-801 — slip/fresh lists are taken in order, index = times given today for the family; the first one given each day is index 0.",
+    "screen-runtime.txt:786 — any other wrong answer (incl. a wrong slip) goes to the worked answer (s6-teach), then the fresh variant.",
+    "screen-runtime.txt:780-784 — a wrong fresh answer is flagged \"possible fault in the teaching\".",
+    "graph KI-GE-11, KI-GE-10, SK-GE-04"
+   ],
+   "verification": "Scripted: for each fresh picture, the key and the result of the shorter-arms rule and the longer-arms misconception (table above). Preview draws the after fresh[0] with the runtime's arm lengths (190 long, 80 otherwise).",
+   "verification_limits": [
+    "A two-way choice still allows a 50% guess on any single screen; neither version can rule out guessing on one answer.",
+    "Which fresh index a learner sees depends on how many were given today for the family (runtime:800-801); the engine route is not established.",
+    "No learner observation: the \"shorter arms\" rule is a plausible bypass the data allows, not a recorded one."
+   ],
+   "preview_option": "s11-27"
+  },
+  {
+   "id": "C3",
+   "screen_id": "s11-28",
+   "class": "proven",
+   "route": "Revise",
+   "finding": "local_mismatch",
+   "rule": "R05",
+   "node": "work_revise",
+   "scope": "s11-28 s6.slip (the check reached after a wrong first answer)",
+   "criterion": "KI-RN-12: equivalent fractions are the same amount; the check must tell comparing amounts apart from answering \"Yes\".",
+   "before_behavior": "Item 1/3 vs 2/6, slip 1/2 vs 3/6, fresh 1/4 vs 2/8: all \"Yes\". After a wrong \"No\" the learner reads that the coloured parts end at the same place; switching to \"Yes\" on the slip is scored right and the item is done.",
+   "after_behavior": "Slip: 2/3 vs 2/6 on bars of the same length, key \"No\". Equal coloured counts (2 and 2), different amounts. Reply for \"Yes\": \"You chose Yes. Each bar has 2 coloured parts, but the coloured parts end at different places.\" The fresh stays \"Yes\" (1/4 vs 2/8).",
+   "before_data": {
+    "picture": {
+     "kind": "two-bars",
+     "top": {
+      "kind": "bar",
+      "parts": [
+       1,
+       1
+      ],
+      "coloured": [
+       0
+      ]
+     },
+     "bottom": {
+      "kind": "bar",
+      "parts": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "coloured": [
+       0,
+       1,
+       2
+      ]
+     },
+     "same_length": true
+    },
+    "words": [
+     "The bars are the same length.",
+     "Is the same amount of each bar coloured?"
+    ],
+    "answer": "Yes",
+    "reply": {
+     "line": "1/2 and 3/6 are the same amount."
+    },
+    "wrong": [
+     {
+      "answer": "No",
+      "tag": "counts compared",
+      "describes": "the number of coloured parts compared, not the amount",
+      "reply": "You chose No. The bars are the same length, and the coloured parts end at the same place.",
+      "could_fit": [
+       "conceptual discrimination",
+       "missing knowledge item"
+      ]
+     }
+    ],
+    "s6": {
+     "responses": {
+      "Yes": "1/2 and 3/6 are the same amount.",
+      "No": "You chose No. The bars are the same length, and the coloured parts end at the same place."
+     },
+     "supported": false,
+     "worked": "The top bar has 1 of its 2 parts coloured. The bottom bar has 3 of its 6 parts coloured. The coloured parts end at the same place, so the same amount is coloured."
+    }
+   },
+   "after_data": {
+    "picture": {
+     "kind": "two-bars",
+     "top": {
+      "kind": "bar",
+      "parts": [
+       1,
+       1,
+       1
+      ],
+      "coloured": [
+       0,
+       1
+      ]
+     },
+     "bottom": {
+      "kind": "bar",
+      "parts": [
+       1,
+       1,
+       1,
+       1,
+       1,
+       1
+      ],
+      "coloured": [
+       0,
+       1
+      ]
+     },
+     "same_length": true
+    },
+    "answer": "No",
+    "reply": {
+     "line": "2/3 and 2/6 are not the same amount."
+    },
+    "wrong": [
+     {
+      "answer": "Yes",
+      "tag": "counts compared",
+      "describes": "the same number of coloured parts, not the same amount",
+      "reply": "You chose Yes. Each bar has 2 coloured parts, but the coloured parts end at different places.",
+      "could_fit": [
+       "conceptual discrimination",
+       "missing knowledge item",
+       "pressed before reading"
+      ]
+     }
+    ],
+    "s6": {
+     "responses": {
+      "No": "2/3 and 2/6 are not the same amount.",
+      "Yes": "You chose Yes. Each bar has 2 coloured parts, but the coloured parts end at different places."
+     },
+     "supported": false,
+     "worked": "The top bar has 2 of its 3 parts coloured. The bottom bar has 2 of its 6 parts coloured. The coloured parts end at different places, so the amounts are not the same."
+    }
+   },
+   "attempts_distinguished": {
+    "before": {
+     "item": {
+      "key": "Yes",
+      "compare_amount": true,
+      "always_yes": true,
+      "flip_to_yes_after_reply": true,
+      "counts_compared": false
+     },
+     "slip": {
+      "key": "Yes",
+      "compare_amount": true,
+      "always_yes": true,
+      "flip_to_yes_after_reply": true,
+      "counts_compared": false
+     },
+     "fresh": {
+      "key": "Yes",
+      "compare_amount": true,
+      "always_yes": true,
+      "flip_to_yes_after_reply": true,
+      "counts_compared": false
+     }
+    },
+    "after": {
+     "item": {
+      "key": "Yes",
+      "compare_amount": true,
+      "always_yes": true,
+      "flip_to_yes_after_reply": true,
+      "counts_compared": false
+     },
+     "slip": {
+      "key": "No",
+      "compare_amount": true,
+      "always_yes": false,
+      "flip_to_yes_after_reply": false,
+      "counts_compared": false
+     },
+     "fresh": {
+      "key": "Yes",
+      "compare_amount": true,
+      "always_yes": true,
+      "flip_to_yes_after_reply": true,
+      "counts_compared": false
+     }
+    },
+    "reading": "Before: \"always Yes\" and \"switch to Yes\" are right on every screen; only the counts-compared misconception fails. After: the slip fails \"always Yes\", \"switch to Yes\" and \"counts compared\" at once, and comparing where the coloured parts end is still right."
+   },
+   "smallest_fix_uses_existing_evidence": true,
+   "why_not_ideate": "The Yes/No choice and the two-bar picture stay; only the slip's bars and replies change.",
+   "residual_needing_ideate": "The first attempt on the item is still a single Yes/No on a \"Yes\" picture, so \"always Yes\" passes the first attempt. Closing that needs a different response (see alternative ALT-28), which is a mechanism change and is not proposed here.",
+   "evidence": [
+    "screens.json in_scope[id=s11-28] picture, s6.slip, s6.fresh",
+    "screen-runtime.txt:785 — fallback route: a wrong first answer with s6.slip goes to the slip variant.",
+    "screen-runtime.txt:763 — right = ans === it.answer (exact string or number match).",
+    "graph KI-RN-12"
+   ],
+   "verification": "Scripted: for each picture, the key recomputed from the coloured fractions and the results of always-Yes, switch-to-Yes and counts-compared (table above). Preview renders the after slip with an explicit Check button.",
+   "verification_limits": [
+    "The first attempt is unchanged (see residual).",
+    "The slip is reached only after a wrong first answer; under the engine the destination is not established.",
+    "No learner observation; \"switch to Yes after the reply\" is a bypass the data allows, not a recorded one."
+   ],
+   "preview_option": "s11-28"
+  }
+ ],
+ "pending_probes": [
+  {
+   "id": "P1-loss-change",
+   "screen_id": "s11-14",
+   "check": "Record first answers on s11-14 alongside s11-09. If 4 (or 6/10) occurs on 14 while 09 is right, the next node is work_revise or work_canvas (missing loss model). If 14 is right, keep.",
+   "status": "pending_evidence"
+  },
+  {
+   "id": "P2-flip-above",
+   "screen_id": "s11-23",
+   "check": "Record first answers on s11-02, 15 and 23. If 2 occurs on 23 while 15 is right, the double reversal is the issue (consider a worked flip). If 15 also fails, the flip convention lacks a model (R03 sequence_gap).",
+   "status": "pending_evidence"
+  },
+  {
+   "id": "P3-carryover-8",
+   "screen_id": "s11-26",
+   "check": "Record first answers on s11-26. If 8 occurs, add 8 as a planned wrong answer: \"You wrote 8. 8 is all the parts after the cut. The question asks how many are coloured.\" (Revise, R05).",
+   "status": "pending_evidence"
+  }
+ ],
+ "alternatives_not_proposed": [
+  {
+   "id": "ALT-28",
+   "for": "s11-28 first attempt",
+   "route": "Ideate (R04 if adopted: adds a new learner response)",
+   "status": "alternative concept — not proposed",
+   "concepts": [
+    {
+     "name": "Mark the ends",
+     "action": "Tap where the coloured part of each bar ends, then answer Yes/No.",
+     "feedback": "The two taps are shown on one vertical line or two.",
+     "constraint": "Needs a new tap control on two-bars.",
+     "may_fail": "The tap becomes the task; Yes/No may then follow without comparing."
+    },
+    {
+     "name": "Mixed pair",
+     "action": "Show two pairs (one same, one not) and choose the pair with the same amount.",
+     "feedback": "The chosen pair's ends are lined up.",
+     "constraint": "New picture kind with two pairs.",
+     "may_fail": "Doubles the reading on a held screen."
+    }
+   ]
+  },
+  {
+   "id": "ALT-27",
+   "for": "s11-27 first attempt",
+   "route": "Ideate (R04 if adopted)",
+   "status": "alternative concept — not proposed",
+   "concepts": [
+    {
+     "name": "Order three",
+     "action": "Put three angles with mixed arm lengths in order of size.",
+     "feedback": "Sizes revealed in order.",
+     "constraint": "New ordering control.",
+     "may_fail": "Longer task inside a probe."
+    }
+   ]
+  }
+ ]
+}

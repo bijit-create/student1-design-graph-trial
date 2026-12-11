@@ -1,6 +1,6 @@
-# A design graph trial on Student 1’s number-line screens
+# A design graph trial on Student 1’s Sitting 11 screens
 
-This case study applies design graph v2.1 to six screens from Student 1’s Sitting 11. The learning task distinguishes a destination measured from zero from a displacement measured from the starting point.
+This case study applies design graph v2.1 to Student 1’s Sitting 11. The first review covered six number-line screens about destination and displacement. A second review covered the remaining 28 screens, including signed quantities, change, fractions, and angles.
 
 ## How the trial works
 
@@ -29,6 +29,40 @@ Both prompts start the dot at −1. The original screen accepted +4 and rejected
 The original pages have separate questions and replies. The new reviewer instrument puts both simulated response records and the competing strategies in one place. The replay also shows an ambiguity worth preserving in the trace. Always reading the number as a move and matching the live movement label can lead to the same responses. Those responses alone cannot tell a reviewer which explanation applies. The learner-facing app was untouched.
 
 Codex independently drove Claude’s preview in Chrome. It submitted +4 and +3 through the controls, verified both correct rows, and checked that only the qualifying strategy in the replay passed both halves. The [engine check](engine-check.json) also tested the first planned wrong answer on s11-13 and s11-16. Both engine modes selected the slip step, and s11-16 remained planned after that s11-13 submission. Other attempt histories and learner interpretation remain open. The preview uses the fallback response logic from the excerpt and omits later support screens.
+
+## Review of the remaining 28 screens
+
+In a separate fresh Claude Opus 5.5 session, Claude reviewed the authored item and variant data and a runtime excerpt. It classified **22 keep, 3 change, and 3 pending**. The graph’s router reproduced all eight work-node decisions in the [complete inventory and trace](Claude-remaining-trace.json). The [offline preview](Claude-remaining-preview.html) renders the changes and includes the original and proposed response checks.
+
+All three changes went to **Revise (R05)** because Claude could change the question or visual while retaining the existing fractions, A/B, and Yes/No controls. The affected retry or fresh variants moved back to **Check (R07)**. The screenshots show the exact original variant rendered by the local app and its counterpart in Claude’s proposal.
+
+### s11-24 · Fraction retry
+
+The original retry shows two coloured parts out of six. Chrome confirmed that exact-match grading accepts `2/6` and rejects the equivalent answer `1/3`. Claude proposed two coloured parts out of five so counting the pictured parts gives the fraction in lowest terms. This is an item-level mitigation. Chrome also confirmed the proposal still rejects the equivalent response `4/10`, so it does not resolve equivalent-fraction scoring. [Original browser check](remaining-evidence/fraction-before.json)
+
+| Before · original retry | After · Claude’s proposed retry |
+| --- | --- |
+| ![Original retry with two of six parts coloured](screenshots/remaining/s11-24-before-variant.png) | ![Proposed retry with two of five parts coloured](screenshots/remaining/s11-24-after.png) |
+
+### s11-27 · Fresh angle comparisons
+
+Across all six original variants, the larger angle has shorter arms. Choosing the shorter arms therefore always gets the right answer. Claude equalised the arm lengths in the first fresh comparison and proposed a later example where the larger angle has longer arms. The equal-arm comparison is the one rendered below. The [trace](Claude-remaining-trace.json) includes the later variant’s data and how the proposed sequence distinguishes the shortcut.
+
+| Before · first fresh comparison | After · equal-length arms |
+| --- | --- |
+| ![Original fresh comparison makes the wider angle’s arms shorter](screenshots/remaining/s11-27-before-variant.png) | ![Proposed comparison shows different openings with equal arm lengths](screenshots/remaining/s11-27-after.png) |
+
+### s11-28 · Retry on equal coloured amounts
+
+Every original variant answers **Yes**, so repeating that answer works without comparing amounts. Claude proposed a retry with two coloured parts in each bar, but different total partitions. The bars show `2/3` and `2/6`, so the correct answer is **No**. The original first question still accepts Yes. Claude recorded a different first-attempt response as an Ideate alternative if evidence of the comparison itself becomes a requirement.
+
+| Before · equal amounts | After · equal counts, different amounts |
+| --- | --- |
+| ![Original retry shows one half and three sixths with aligned ends](screenshots/remaining/s11-28-before-variant.png) | ![Proposed retry shows two thirds and two sixths with different ends](screenshots/remaining/s11-28-after.png) |
+
+**Pending**: s11-14 needs a check on why a learner reports a gain-sized answer for a loss. s11-23 needs evidence of how the learner handles the reversed sign convention. s11-26 needs a check on whether counting all parts instead of coloured parts produces the proposed distractor. The record contains no learner observations for those cases.
+
+Codex verified eight submissions in the standalone proposal. The before screenshots opened the saved variants directly for review, so they do not establish which variants the live engine serves. The live app and item bank received no changes. [Proposal browser check](remaining-evidence/variant-preview-check.json)
 
 ## Reproduce the route
 

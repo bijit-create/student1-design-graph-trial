@@ -1,0 +1,50 @@
+[
+  {
+    "id": "s11-24",
+    "answer": "2/5",
+    "right": true,
+    "feedback": "2/5 of the bar is coloured."
+  },
+  {
+    "id": "s11-24",
+    "answer": "2/3",
+    "right": false,
+    "feedback": "You wrote 2/3. 2 parts are coloured and 3 are not. The bar has 5 equal parts."
+  },
+  {
+    "id": "s11-24",
+    "answer": "5/2",
+    "right": false,
+    "feedback": "You wrote 5/2. The bottom number is the number of equal parts. The top number is the number coloured."
+  },
+  {
+    "id": "s11-24",
+    "answer": "4/10",
+    "right": false,
+    "feedback": "2/5 of the bar is coloured."
+  },
+  {
+    "id": "s11-27",
+    "answer": "A",
+    "right": true,
+    "feedback": "Angle A has the greater size."
+  },
+  {
+    "id": "s11-27",
+    "answer": "B",
+    "right": false,
+    "feedback": "Angle A has the greater size."
+  },
+  {
+    "id": "s11-28",
+    "answer": "No",
+    "right": true,
+    "feedback": "2/3 and 2/6 are not the same amount."
+  },
+  {
+    "id": "s11-28",
+    "answer": "Yes",
+    "right": false,
+    "feedback": "You chose Yes. Each bar has 2 coloured parts, but the coloured parts end at different places."
+  }
+]
