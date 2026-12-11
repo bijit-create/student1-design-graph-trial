@@ -1,0 +1,257 @@
+{
+  "testedSha256": "ceea5782fa4f92434c30c957f0dda17c73150db87223f3587d3c4a987fd576d4",
+  "results": [
+    {
+      "label": "canonical whole item",
+      "engine": true,
+      "item": "s11-24",
+      "answer": "3/8",
+      "right": true,
+      "feedback": "3/8 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "equivalent whole item",
+      "engine": true,
+      "item": "s11-24",
+      "answer": "6/16",
+      "right": true,
+      "feedback": "6/16 and 3/8 name the same amount. 3/8 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "inverted fraction",
+      "engine": true,
+      "item": "s11-24",
+      "answer": "8/3",
+      "right": false,
+      "feedback": "You wrote 8/3. The bottom number is the number of equal parts. The top number is the number coloured.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "zero denominator",
+      "engine": true,
+      "item": "s11-24",
+      "answer": "1/0",
+      "right": false,
+      "feedback": "The bottom number cannot be 0. It tells how many equal parts make the whole.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "equivalent retry item",
+      "engine": true,
+      "item": "s11-24-slip",
+      "answer": "4/10",
+      "right": true,
+      "feedback": "4/10 and 2/5 name the same amount. 2/5 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "greater turn with equal arms",
+      "engine": true,
+      "item": "s11-27-fresh",
+      "answer": "A",
+      "right": true,
+      "feedback": "Angle A has the greater size.",
+      "next": "item"
+    },
+    {
+      "label": "shorter-arm shortcut",
+      "engine": true,
+      "item": "s11-27-fresh",
+      "answer": "B",
+      "right": false,
+      "feedback": "Angle A has the greater size. Angle A is 150°. Angle B is 70°. Angle A has the greater size, and its arms are also longer. The size is the turn, not the arms.",
+      "next": "item"
+    },
+    {
+      "label": "always Yes first attempt",
+      "engine": true,
+      "item": "s11-28",
+      "answer": "Pair 1: Yes, Pair 2: Yes",
+      "right": false,
+      "feedback": "You chose Yes for both pairs. In Pair 2 each bar has 3 coloured parts, but the coloured parts end at different places.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "normal route reaches and accepts the revised retry",
+      "engine": true,
+      "item": "s11-28-slip",
+      "answer": "No",
+      "right": true,
+      "feedback": "2/3 and 2/6 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "different first-attempt judgments",
+      "engine": true,
+      "item": "s11-28",
+      "answer": "Pair 1: Yes, Pair 2: No",
+      "right": true,
+      "feedback": "Pair 1: 1/3 and 2/6 are the same amount. Pair 2: 3/4 and 3/8 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "always No first attempt",
+      "engine": true,
+      "item": "s11-28",
+      "answer": "Pair 1: No, Pair 2: No",
+      "right": false,
+      "feedback": "You chose No for both pairs. In Pair 1 the bars are the same length, and the coloured parts end at the same place.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "correct retry judgment of unlike amounts",
+      "engine": true,
+      "item": "s11-28-slip",
+      "answer": "No",
+      "right": true,
+      "feedback": "2/3 and 2/6 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "existing single-choice screen",
+      "engine": true,
+      "item": "s11-04",
+      "answer": "negative",
+      "right": true,
+      "feedback": "Heights below sea level are negative.",
+      "next": "item"
+    },
+    {
+      "label": "existing integer entry",
+      "engine": true,
+      "item": "s11-26",
+      "answer": 6,
+      "right": true,
+      "feedback": "After the cut, 6 parts are coloured.",
+      "next": "item"
+    },
+    {
+      "label": "canonical whole item",
+      "engine": false,
+      "item": "s11-24",
+      "answer": "3/8",
+      "right": true,
+      "feedback": "3/8 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "equivalent whole item",
+      "engine": false,
+      "item": "s11-24",
+      "answer": "6/16",
+      "right": true,
+      "feedback": "6/16 and 3/8 name the same amount. 3/8 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "inverted fraction",
+      "engine": false,
+      "item": "s11-24",
+      "answer": "8/3",
+      "right": false,
+      "feedback": "You wrote 8/3. The bottom number is the number of equal parts. The top number is the number coloured.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "zero denominator",
+      "engine": false,
+      "item": "s11-24",
+      "answer": "1/0",
+      "right": false,
+      "feedback": "The bottom number cannot be 0. It tells how many equal parts make the whole.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "equivalent retry item",
+      "engine": false,
+      "item": "s11-24-slip",
+      "answer": "4/10",
+      "right": true,
+      "feedback": "4/10 and 2/5 name the same amount. 2/5 of the bar is coloured.",
+      "next": "item"
+    },
+    {
+      "label": "greater turn with equal arms",
+      "engine": false,
+      "item": "s11-27-fresh",
+      "answer": "A",
+      "right": true,
+      "feedback": "Angle A has the greater size.",
+      "next": "item"
+    },
+    {
+      "label": "shorter-arm shortcut",
+      "engine": false,
+      "item": "s11-27-fresh",
+      "answer": "B",
+      "right": false,
+      "feedback": "Angle A has the greater size. Angle A is 150°. Angle B is 70°. Angle A has the greater size, and its arms are also longer. The size is the turn, not the arms.",
+      "next": "item"
+    },
+    {
+      "label": "always Yes first attempt",
+      "engine": false,
+      "item": "s11-28",
+      "answer": "Pair 1: Yes, Pair 2: Yes",
+      "right": false,
+      "feedback": "You chose Yes for both pairs. In Pair 2 each bar has 3 coloured parts, but the coloured parts end at different places.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "normal route reaches and accepts the revised retry",
+      "engine": false,
+      "item": "s11-28-slip",
+      "answer": "No",
+      "right": true,
+      "feedback": "2/3 and 2/6 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "different first-attempt judgments",
+      "engine": false,
+      "item": "s11-28",
+      "answer": "Pair 1: Yes, Pair 2: No",
+      "right": true,
+      "feedback": "Pair 1: 1/3 and 2/6 are the same amount. Pair 2: 3/4 and 3/8 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "always No first attempt",
+      "engine": false,
+      "item": "s11-28",
+      "answer": "Pair 1: No, Pair 2: No",
+      "right": false,
+      "feedback": "You chose No for both pairs. In Pair 1 the bars are the same length, and the coloured parts end at the same place.",
+      "next": "s6-slip"
+    },
+    {
+      "label": "correct retry judgment of unlike amounts",
+      "engine": false,
+      "item": "s11-28-slip",
+      "answer": "No",
+      "right": true,
+      "feedback": "2/3 and 2/6 are not the same amount.",
+      "next": "item"
+    },
+    {
+      "label": "existing single-choice screen",
+      "engine": false,
+      "item": "s11-04",
+      "answer": "negative",
+      "right": true,
+      "feedback": "Heights below sea level are negative.",
+      "next": "item"
+    },
+    {
+      "label": "existing integer entry",
+      "engine": false,
+      "item": "s11-26",
+      "answer": 6,
+      "right": true,
+      "feedback": "After the cut, 6 parts are coloured.",
+      "next": "item"
+    }
+  ]
+}

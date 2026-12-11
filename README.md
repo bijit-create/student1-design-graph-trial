@@ -64,6 +64,24 @@ Every original variant answers **Yes**, so repeating that answer works without c
 
 Codex verified eight submissions in the standalone proposal. The before screenshots opened the saved variants directly for review, so they do not establish which variants the live engine serves. The live app and item bank received no changes. [Proposal browser check](remaining-evidence/variant-preview-check.json)
 
+## Implemented and tested in a local Sitting 11 copy
+
+Claude Opus 5.5 implemented the three revisions in a copy of the actual sitting page. The existing journey engine and fallback routes run in this copy. The screenshots below show the integrated learner screens. The live app and original item bank stayed untouched.
+
+| Area | Before | Implemented change |
+| --- | --- | --- |
+| **s11-24 · Equivalent fractions** | ![The original feedback after submitting 6/16](screenshots/implemented/s11-24-equivalent-before.png) | ![The new feedback explains that 6/16 and 3/8 name the same amount](screenshots/implemented/s11-24-equivalent-accepted.png) |
+| **s11-24 · Fraction retry** | ![Original retry shows two of six parts coloured](screenshots/remaining/s11-24-before-variant.png) | ![Local retry shows two of five parts and accepts 4/10](screenshots/implemented/s11-24-new-retry.png) |
+| **s11-27 · First fresh angle comparison** | ![Original fresh comparison pairs the larger turn with shorter arms](screenshots/remaining/s11-27-before-variant.png) | ![Local fresh comparison shows equal arm lengths](screenshots/implemented/s11-27-equal-arms.png) |
+| **s11-28 · First attempt** | ![Original screen asks one Yes/No comparison](screenshots/implemented/s11-28-first-before.png) | ![Local screen collects two judgments and explains why Yes for both is wrong](screenshots/implemented/s11-28-always-yes-rejected.png) |
+| **s11-28 · Retry** | ![The original retry uses equal amounts](screenshots/remaining/s11-28-before-variant.png) | ![The local retry uses equal counts and unequal amounts](screenshots/implemented/s11-28-new-retry.png) |
+
+- **Fraction scoring · Revise.** Exact rational comparison uses the existing numerator and denominator inputs. Both routes accept `6/16` for `3/8` and `4/10` for the revised `2/5` retry. The recorded answer keeps the form the learner entered. In the browser verification, Codex also made the reply explicitly connect equivalent values and explain why a zero denominator is rejected.
+- **Angle comparisons · Revise.** The first fresh comparison uses equal arm lengths. In a later fresh comparison, the larger angle has longer arms, so choosing the shorter arms fails. [Later comparison](screenshots/implemented/s11-27-longer-arms.png)
+- **First-attempt bar comparison · Ideate.** The old single Yes/No response could credit an always-Yes attempt. The local screen asks for judgments on a pair with equal coloured amounts and a pair with unequal coloured amounts. Both choices are collected before feedback. **Yes/Yes** and **No/No** fail, and **Yes/No** passes. A wrong first attempt still leads to the revised single-pair retry.
+
+The [Chrome acceptance log](implementation-evidence/browser-results.json) records 28 synthetic submissions split across engine and fallback modes. It includes the normal route into the revised s11-28 retry and regression cases for an existing single-choice item and integer entry. The [browser harness](test-sitting11-implementation.cjs) isolates the exact angle and fraction variants for targeted checks. It takes the local implementation folder and an existing output folder as arguments and uses `PLAYWRIGHT_MODULE` as described below. The runnable sitting copy stays local. These results establish local app behavior. Learner use and transfer remain untested.
+
 ## Reproduce the route
 
 The [machine-readable graph](graph.json) and [Python router](design_navigator.py) run locally with Python 3. Pass a saved eight-field state as the first argument. The router returns the first matching rule and the expected artifact. The designer or model assigns state from the project evidence.
