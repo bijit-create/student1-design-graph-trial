@@ -1,0 +1,176 @@
+{
+  "trial": "Student 1 · Sitting 11 · blinded learning-design graph trial",
+  "author": "Claude (Opus 5.5), 2026-12-11",
+  "inputs_read": [
+    "packet/Brief.txt",
+    "packet/graph.json (navigation v1.1, file version 2.1)",
+    "packet/screens.json (items s11-06, s11-07, s11-10, s11-13, s11-16, s11-19)",
+    "packet/screen-runtime.txt (882-line excerpt)"
+  ],
+  "not_used": "No previous sessions, walkthroughs, network, GitHub or external tools were used, and no source project files were edited. The only files written are Claude-preview.html and Claude-trace.json. Two check scripts ran from the scratchpad and wrote nothing to the trial folder.",
+  "evidence_classes": {
+    "source_check": "A static reading of screen-runtime.txt. Line numbers refer to that file.",
+    "data_check": "check.js (node, local) read screens.json and recomputed every start, answer, planned wrong answer, reply place and reply move. It also confirmed that the quoted runtime lines exist. Result: 0 problems across 15 screens (6 items plus 9 slip/fresh variants) and the worked pair.",
+    "replica_replay": "runcore.js (node, local) ran the DOM-free core of Claude-preview.html. That core condenses decide6 (:757-787), ans3 (:561-562), setDot clamping (:184) and the arrow words (:307-309). It is a replica. The original functions were not executed, because they depend on the page's DOM, rec, D and JR.",
+    "browser": "None. sitting.html was not run, and no browser was used for this preview.",
+    "learner": "None. No learner evidence exists for revision s11-v1 (Brief)."
+  },
+  "focus": {
+    "scope": "Pair P: s11-10 (K7-to, 'Move the red dot to 4 marks above 0.') and s11-16 (K7-by, 'Move the red dot up 4 marks.'). Both start at −1. The scope covers only the first independent attempt and its reply and route.",
+    "intended_user_action": "Place the red dot with ▲ ▼ and press 'This is my answer': at 4 for the 'to' screen and at 3 for the 'up' screen.",
+    "why_bounded_here": "The Brief asks for the destination-vs-displacement distinction. Pair P holds the start and the number constant, so the command word is the only difference (job text for s11-10: 'pair P with the \"up 4 marks\" item below; same start and same 4'). s11-06 (worked) and s11-07 (supported) feed this pair. The second pair (Q: s11-13 and s11-19) mirrors it. Both were data-checked but are not traced visit by visit.",
+    "requested_output": "A runnable local standalone preview of the scoped screens, plus a JSON decision trace. Acceptance criteria: the preview opens offline, shows both screens with an explicit submit, and keeps the paired qualifying and bypass outcomes inspectable. The trace records the knowledge node, all eight state fields, the matching rule, the evidence available, the concrete output and the next trigger at each visit.",
+    "revision": "Page sitting-2026-12-08-s11-v1 (runtime :46 PAGE). Items as given in packet/screens.json."
+  },
+  "visits": [
+    {
+      "visit": 1,
+      "knowledge_focus": {
+        "primary": "principle_language",
+        "status": "unresolved",
+        "competing": ["principle_inquiry", "principle_cue"],
+        "basis": "Brief rationale: an earlier observation was 'consistent with reading \"to N above 0\" as \"move up N from the start\"'. That is a wording misread (principle_language). Every planned wrong answer lists could_fit ['language access', 'conceptual discrimination', 'pressed before reading'] (screens.json). Those map to principle_language, principle_inquiry, and principle_cue/hierarchy.",
+        "discriminating_observation": "Needs learner evidence. A wrong 'to' answer, followed by a paraphrase ('Where must the dot end?') answered correctly, points to language. A right paraphrase with a wrong dot on a new surface points to inquiry. A wrong answer with very low seconds and read_it=false points to pressing before reading."
+      },
+      "state": {
+        "target": {"value": "prototype", "evidence": "Brief: 'produce ... one runnable preview or concrete patch for the scoped number-line screens'. That is a version to try."},
+        "goal": {"value": "clear", "evidence": "Brief: 'distinguish a destination measured from zero from a displacement measured from the start, then land the dot at the correct endpoint on fresh questions.'"},
+        "fit": {"value": "unknown", "evidence": "The screens are built (Brief: 'The current sitting is built and awaiting screen review') but had not yet been inspected in this trial."},
+        "finding": {"value": "unknown", "evidence": "The Brief reports a prior observation but no feedback on s11-v1. The runtime path had not yet been traced."},
+        "sequence": {"value": "sufficient", "evidence": "screens.json order n=6,7,10,13,16,19. The job texts name the pairs (P: s11-10 with s11-16; Q: s11-13 with s11-19)."},
+        "concept": {"value": "selected", "evidence": "The mechanism is embodied: dot control plus explicit submit (control.dot, button 'This is my answer'), with same-start, same-number TO/BY pairs."},
+        "form": {"value": "unknown", "evidence": "Not yet inspected. The live page is not in the packet, only an excerpt."},
+        "check": {"value": "due", "evidence": "Brief: 'awaiting screen review' and 'No learner evidence from this revision is available'."}
+      },
+      "rule": {"id": "R06", "match": "finding=unknown. R01-R05 need finding to be conflict, goal_problem, sequence_gap, mechanism_failure or local_mismatch, so none of them matched."},
+      "node": "work_inspect",
+      "basis": "No feedback on s11-v1 had been located, and the answer and judging path for the dot screens had not been traced.",
+      "evidence_available": "screens.json item data, plus runtime functions ans3 (:561), decide6 (:757), stage6 (:788), line3 (:281), click3 (:834), row (:203) and row3 (:642). Engine JR.next is referenced (:680-689) but not present in the excerpt.",
+      "action": "Traced the answer path from the source. A press of 'This is my answer' calls click3 (:844) and then decide3 (:728). For an item with s6, decide3 calls decide6. ans3 returns {used:S.moved, ans:S.cur}. decide6 sets right = ans===it.answer, finds the planned wrong answer by String(answer), and sets the tag, the reply line (s6.responses or 'You placed the dot N marks above/below 0.') and next ('item', 's6-slip' or 's6-teach'). Ran check.js on all screen data. Ran the return_route paired probe (below) as the one reversible comparison.",
+      "output": "Evidence note. The data is internally consistent (check.js reported 0 problems). For every screen, the competing reading differs from the answer and is a planned wrong answer with its own tag and a descriptive reply. All answers and competing readings lie within the drawn line (−5..5). The not-moved case is not taken as an answer (decide6 :759-762). The supported item s11-07 records answer_or_step_on_screen=true (onScreen:!!q.supported), and its slip/fresh variants record false.",
+      "outcome": "completed",
+      "next_trigger": "With the paired probe done, finding can be set. Reassess the same scope.",
+      "next_node": "work_check"
+    },
+    {
+      "visit": 2,
+      "knowledge_focus": {
+        "primary": "principle_language",
+        "status": "unresolved",
+        "competing": ["principle_inquiry", "principle_cue"],
+        "basis": "Unchanged. Source and data checks cannot tell these apart. Only learner responses can.",
+        "discriminating_observation": "As in visit 1."
+      },
+      "state": {
+        "target": {"value": "prototype", "evidence": "As in visit 1."},
+        "goal": {"value": "clear", "evidence": "As in visit 1."},
+        "fit": {"value": "met", "evidence": "check.js: s11-10 answer 4 = place named from 0; s11-16 answer 3 = −1+4. Each screen's competing reading (3 and 4) is planned, tagged and answered with a reply that states both the place and the move. The screens contain the requested content and the explicit-submit form."},
+        "finding": {"value": "none", "evidence": "Paired probe: the qualifying attempt and every bypass end with different row sets across pair P. No bypass reaches 'both right' (replica replay). No report on s11-v1 exists."},
+        "sequence": {"value": "sufficient", "evidence": "The authored order delivers both halves of pair P. A risk remains: eng6 (:725-727) drops later items of a closed family, so if K7-by closed at s11-13, s11-16 would not be shown. That depends on JR.next, which the excerpt does not include, so the risk is recorded as pending rather than as a sequence_gap."},
+        "concept": {"value": "selected", "evidence": "As in visit 1."},
+        "form": {"value": "usable", "evidence": "The Brief states that the sitting is built. The source trace shows the dot control, the submit and the judging path for these items. This rests on the source only: the page was not run."},
+        "check": {"value": "due", "evidence": "The browser screen review and the learner pair responses are both outstanding (Brief)."}
+      },
+      "rule": {"id": "R07", "match": "fit=met and check=due. R01-R06 failed because finding=none."},
+      "node": "work_check",
+      "basis": "The artifact exists for this scope. The required check (screen review and interpretation evidence) has not been met.",
+      "evidence_available": "The same source plus check.js and the paired probe results. Still no browser run and no learner data.",
+      "action": "Ran the deterministic checks that the packet allows (data arithmetic, and replay of the judging and route logic in a replica). Built a ready-to-run check instrument: a standalone replica of pair P that records rows with the fields used by row() and row3() and shows the paired source check in its own panel.",
+      "output": "Claude-preview.html (standalone, offline, two inline scripts. Both scripts parse, and the core ran under node). Deterministic properties passed: answers, planned competing readings, reply places and moves, clamp range, the not-moved nudge, and the second same-tag wrong answer routing to s6-teach instead of s6-slip (a decide6 'already' check).",
+      "outcome": "pending_evidence",
+      "next_trigger": "See visit 3: the state is unchanged after the check, so the branch pauses.",
+      "next_node": "work_check"
+    },
+    {
+      "visit": 3,
+      "knowledge_focus": {
+        "primary": "principle_language",
+        "status": "unresolved",
+        "competing": ["principle_inquiry", "principle_cue"],
+        "basis": "No learner evidence.",
+        "discriminating_observation": "As in visit 1."
+      },
+      "state": {
+        "target": {"value": "prototype", "evidence": "As before."},
+        "goal": {"value": "clear", "evidence": "As before."},
+        "fit": {"value": "met", "evidence": "As in visit 2. Claude-preview.html now also exists as the runnable preview."},
+        "finding": {"value": "none", "evidence": "As in visit 2."},
+        "sequence": {"value": "sufficient", "evidence": "As in visit 2, with the engine-closure risk pending."},
+        "concept": {"value": "selected", "evidence": "As before."},
+        "form": {"value": "usable", "evidence": "As in visit 2, plus the replica preview."},
+        "check": {"value": "due", "evidence": "The deterministic part passed. The browser review of sitting.html and the learner observation remain open, so the required check is not met."}
+      },
+      "rule": {"id": "R07", "match": "Same as visit 2."},
+      "node": "work_check",
+      "basis": "Running work_check again would produce no new evidence without the missing observation. graph.json instruction 6 says to pause the branch.",
+      "evidence_available": "Same as visit 2.",
+      "action": "Paused. Named the exact missing inputs.",
+      "output": "The list of missing inputs under transition_evidence.",
+      "outcome": "pending_evidence",
+      "next_trigger": {
+        "missing_input_1_browser": "Open sitting.html?sitting=11&screens=1 (screens=1 means nothing is kept or sent, :70). On s11-10, press ▲ 5 times and submit. Confirm the reply 'You placed the dot 4 marks above 0.' and the solid arrow words 'The red dot moved 5 marks up.'. On s11-16, press ▲ 5 times and submit. Confirm the reply 'The red dot is 4 marks above 0. It moved up 5 marks from where it started.' and next = slip. This needs a run with the engine both on and off, because ENG is not defined in the excerpt.",
+        "missing_input_2_engine": "Find JR.next destinations for K7-to and K7-by after one wrong answer at s11-13. This shows whether s11-16 (the BY half of pair P) can be removed by a family close.",
+        "missing_input_3_learner": "Student 1's first-attempt rows for s11-10 and s11-16 (dot_end, right, tag, seconds, read_it).",
+        "routes_then": {
+          "both_right": "check=passed → R08 work_deliver (one pair only; Q should agree before calling it stable).",
+          "to_right_by_wrong_tag_by_read_as_to": "This is new evidence of a destination-always reading. Apply return_route to the BY screen. The existing evidence separates it, so expect R05 work_revise only if the reply or route proves inadequate. Otherwise stay on check.",
+          "to_wrong_tag_to_read_as_by_and_by_right": "The 'move-always' reading and 'matching the live arrow words' give identical rows (replica replay), and the readings point to different edits. Set finding=conflict → R01 work_check. Probe: keep the screen as it is and ask 'Where must the dot end?' before moving, then compare seconds and read_it.",
+          "browser_contradicts_source": "finding=local_mismatch → R05 work_revise on the differing feature."
+        }
+      },
+      "next_node": null,
+      "transition_evidence": "None new. Missing: browser run, engine destinations, learner rows."
+    }
+  ],
+  "paired_source_check": {
+    "screen": "s11-10, then s11-16 (pair P)",
+    "evidence_path": "The learner presses ▲/▼ and setDot (:184) changes S.cur and sets S.moved=true. 'This is my answer' leads to ans3 (:561), which returns {used:S.moved, ans:S.cur}, and then decide6 (:757). In decide6: right = ans===it.answer; tag = the planned wrong answer's tag or 'dot position'; line = s6.responses[ans] or 'You placed the dot …'; next = item / s6-slip / s6-teach. row3 records dot_start, dot_end, answer, right, tag, reply_shown, answer_or_step_on_screen and seconds. While he moves, line3 (:307-309) draws a dashed arrow from the start with the words 'The red dot moves N marks up/down.', where N is the distance from the start.",
+    "qualifying_attempt": {
+      "learner_action": "s11-10: ▲×5 from −1 to 4, then submit. s11-16: ▲×4 from −1 to 3, then submit.",
+      "rows": "s11-10: dot_end 4, right true, tag '', reply 'You placed the dot 4 marks above 0.', next item. s11-16: dot_end 3, right true, tag '', reply 'You placed the dot 3 marks above 0.', next item.",
+      "live_words_at_submit": "s11-10: 'The red dot moves 5 marks up.' s11-16: 'The red dot moves 4 marks up.'"
+    },
+    "plausible_bypass": {
+      "name": "destination-always (every number is read as a place counted from 0; the start is ignored)",
+      "learner_action": "s11-10: ▲×5 to 4. s11-16: ▲×5 to 4.",
+      "rows": "s11-10: identical to the qualifying row (4, true, ''). s11-16: dot_end 4, right false, tag 'by read as to', reply 'The red dot is 4 marks above 0. It moved up 5 marks from where it started.', next s6-slip.",
+      "distinguishable": "Not on s11-10 alone. Yes across the pair, using existing fields only (item/family, dot_end, right, tag). No patch is needed to separate them."
+    },
+    "other_bypasses_probed": [
+      {"name": "move-always (the competing reading in the Brief)", "result": "s11-10: 3, false, 'to read as by'. s11-16: 3, true. Pair not both right."},
+      {"name": "match the live arrow words to the sentence's number", "result": "Rows are identical to move-always. This bypass cannot pass s11-10, because at 4 the words say 'moves 5 marks up'. It does make a right s11-16 answer achievable without counting from the start. The criterion is held at the pair, so it is not a criterion bypass. It does blur the diagnosis of a 'to read as by' error (see routes_then)."},
+      {"name": "submit without moving", "result": "used=false. No answer is taken, a nudge is shown and a row is kept with control_used=false (decide6 :759-762)."}
+    ],
+    "return_route_decision": "Neither ideate nor revise. The existing learner action and record already separate the qualifying attempt from every probed bypass at the pair level, and no defect was found. finding=none, so this goes forward to check rather than to a patch. Smallest repair proposed: none. Optional and not a repair: a pair key in the row (for example 'pair P') so the join does not depend on the job text.",
+    "class": "source_check + data_check + replica_replay. Not browser or learner evidence."
+  },
+  "handoff": {
+    "focus": "Pair P (s11-10 'to 4 above 0', s11-16 'up 4', both starting at −1): place the dot and submit explicitly.",
+    "requested_output": "A runnable standalone preview and a JSON decision trace.",
+    "revision": "sitting-2026-12-08-s11-v1. Items as in packet/screens.json.",
+    "state": {"target": "prototype", "goal": "clear", "fit": "met", "finding": "none", "sequence": "sufficient", "concept": "selected", "form": "usable", "check": "due"},
+    "project_evidence": {
+      "fit": "check.js, 0 problems; screens.json s11-10.answer=4, s11-16.answer=3, planned wrongs 3 and 4",
+      "finding": "Paired probe (replica of decide6 :757-787). Only the qualifying strategy gets both halves of the pair right.",
+      "check": "Brief: 'awaiting screen review'; 'No learner evidence from this revision is available.'"
+    },
+    "current_node": "work_check",
+    "rule_id": "R07",
+    "basis": "The artifact meets the scope at source level. The browser and learner checks are open.",
+    "source_refs": ["work_check case phet / phet_96", "principle_language", "principle_inquiry", "principle_cue"],
+    "artifact_produced": "Claude-preview.html",
+    "outcome": "pending_evidence",
+    "next_node": null,
+    "transition_evidence": "Missing: a browser run of sitting.html on s11-10/s11-16, the JR engine destinations for K7, and Student 1's pair P rows.",
+    "history": "Visit 1: work_inspect (R06), completed. Visit 2: work_check (R07), deterministic checks passed and the preview was built. Visit 3: work_check (R07), paused with pending evidence.",
+    "knowledge_focus": "principle_language (unresolved). Competing: principle_inquiry and principle_cue. They are distinguished by a paraphrase before moving and by the seconds/read_it values on a wrong 'to' answer."
+  },
+  "caveats": [
+    "The preview is a replica built from an excerpt, not sitting.html. decide6 is condensed to the K7 dot branches. The engine path (eng6/JR) is left out and the route shown is the non-engine one.",
+    "The Start button text, the nudge3 line and the WAIT card delay come from strings and functions that are absent from the excerpt. The preview shows them as placeholders. Fonts, sizes and layout are approximations of line3, not the page's CSS.",
+    "The slip, worked (s6-teach) and fresh follow-up screens are named in the route but not drawn in the preview.",
+    "Pair Q (s11-13, s11-19) and items s11-06 and s11-07 were data-checked only. Their visits were not traced.",
+    "Notes outside the scoped criterion: s11-19 fresh wrong.describes reads 'moved 1 marks' (teacher-facing field, not shown to the learner). The s11-07 prompt's correct choice '3 marks above 0' repeats words from the command, so it can be matched as text. It is recorded as supported (onScreen=true), so it does not count as independent evidence.",
+    "No browser or learner evidence exists. Every 'passed' in this trace is a source or data result for revision s11-v1."
+  ]
+}

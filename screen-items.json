@@ -1,0 +1,143 @@
+{
+  "items": [
+    {
+      "id": "s11-06",
+      "role": "worked",
+      "words": [
+        "Both dots start 2 marks below 0.",
+        "The red dot is moved to 3 marks above 0. It ends 3 marks above 0.",
+        "The blue dot is moved up 3 marks. It ends 1 mark above 0."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": 3,
+          "blue": 1
+        }
+      },
+      "control": {
+        "button": "Next"
+      },
+      "answer": null
+    },
+    {
+      "id": "s11-07",
+      "role": "finished by him",
+      "words": [
+        "The red dot starts 2 marks below 0.",
+        "Move the red dot to 3 marks above 0."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": -2
+        }
+      },
+      "control": {
+        "dot": true,
+        "button": "This is my answer"
+      },
+      "answer": 3
+    },
+    {
+      "id": "s11-10",
+      "role": "alone",
+      "words": [
+        "The red dot starts 1 mark below 0.",
+        "Move the red dot to 4 marks above 0."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": -1
+        }
+      },
+      "control": {
+        "dot": true,
+        "button": "This is my answer"
+      },
+      "answer": 4
+    },
+    {
+      "id": "s11-13",
+      "role": "alone",
+      "words": [
+        "The red dot starts 2 marks above 0.",
+        "Move the red dot down 3 marks."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": 2
+        }
+      },
+      "control": {
+        "dot": true,
+        "button": "This is my answer"
+      },
+      "answer": -1
+    },
+    {
+      "id": "s11-16",
+      "role": "alone",
+      "words": [
+        "The red dot starts 1 mark below 0.",
+        "Move the red dot up 4 marks."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": -1
+        }
+      },
+      "control": {
+        "dot": true,
+        "button": "This is my answer"
+      },
+      "answer": 3
+    },
+    {
+      "id": "s11-19",
+      "role": "alone",
+      "words": [
+        "The red dot starts 2 marks above 0.",
+        "Move the red dot to 3 marks below 0."
+      ],
+      "picture": {
+        "kind": "line-vertical",
+        "positive_side": "up",
+        "from": -5,
+        "to": 5,
+        "side_labels": true,
+        "dots": {
+          "red": 2
+        }
+      },
+      "control": {
+        "dot": true,
+        "button": "This is my answer"
+      },
+      "answer": -3
+    }
+  ]
+}

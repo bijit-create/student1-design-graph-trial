@@ -1,0 +1,515 @@
+{
+  "navigation": {
+    "version": "1.1",
+    "entry": "Locate the smallest active unit of work: one message, screen, interaction, lesson or whole artifact. Use the requested endpoint and present evidence to choose the next activity. The project can occupy different nodes at different scopes.",
+    "instructions": [
+      "Read the current request, available project artifacts and earlier decisions. Name the focus, requested endpoint, artifact ID and revision. A request such as ‘sketch three alternatives’ may contain both an ideation goal and a sketch format. Deliver both, keeping the formats in the acceptance criteria.",
+      "Assign the state fields using the definitions. For each decisive value, cite a concrete part of this project (a brief sentence, component, sketch panel or observed behavior). Cases from the library can inspire a move; only current project evidence establishes where this project is.",
+      "Evaluate the routing rules top to bottom. A row matches when all listed fields match; arrays mean any listed value. An empty row matches any state. Use the first matching row. Unknown is explicit wherever allowed. If the requested endpoint itself is unclear, begin at work_inspect and resolve it from context or ask one question if it changes the work.",
+      "State the active node and a short, observable reason. Choose a relevant case or principle by the project's uncertainty and use its stable ID or snapshot when it informs the action. Each node's linked case is an example, and other cases may better fit the project.",
+      "Do the node’s action and return the artifact itself or a usable reference. Record the version, outcome and decisive evidence. Reassess the same scope using the changed artifact or observation. Commit a transition only after the new evidence exists. Continue in scope while there is an actionable move.",
+      "Keep feedback attached to the revision it describes. After an edit, retain prior observations as history and mark any affected check due. For a missing external observation, leave the check pending and give the exact task or evidence needed. If no new evidence or artifact would result from running a node again, pause that branch.",
+      "Use the user's requested endpoint when assessing fit. A rough sketch can be complete for a sketch request and only an intermediate artifact for a working app. A paper sketch can also be usable for a comprehension check. Accept supported shortcuts and re-enter an earlier node when evidence requires it.",
+      "Before choosing Revise or Ideate, apply return_route to the scoped criterion. Record a qualifying response, a plausible bypass, what evidence the artifact receives in each case, and the smallest proposed repair."
+    ],
+    "fields": {
+      "target": {
+        "brief": "A problem statement is the requested endpoint.",
+        "canvas": "An experience map is requested.",
+        "concepts": "The request ends at ideas or alternatives.",
+        "sketch": "A visual or textual sketch is requested.",
+        "prototype": "A version to try is requested.",
+        "finished": "A finished usable asset is requested."
+      },
+      "goal": {
+        "clear": "Audience, intended action and scope are clear enough for this move.",
+        "unclear": "There is evidence of competing or missing definitions of success.",
+        "unknown": "The provided material does not establish a goal."
+      },
+      "fit": {
+        "met": "A located artifact meets this scoped deliverable, including its content and format.",
+        "unmet": "A named requested element is missing or mismatched.",
+        "unknown": "Inspect the candidate artifact before judging fit."
+      },
+      "finding": {
+        "none": "No relevant issue has been reported for this revision.",
+        "conflict": "Credible observations support incompatible interpretations that would lead to different edits.",
+        "goal_problem": "The success criterion or audience is contradicted by project evidence.",
+        "sequence_gap": "The learner cannot reach the next step because a prerequisite or handoff is missing.",
+        "mechanism_failure": "The current activity or evidence path permits a bypass of the scoped criterion that a bounded patch using its existing actions and evidence cannot close. See return_route.",
+        "local_mismatch": "The existing action and evidence path can support the criterion. A bounded patch can correct how the artifact presents, interprets, validates, or responds to that evidence. See return_route.",
+        "unknown": "Existing feedback has not been inspected or located."
+      },
+      "sequence": {
+        "gap": "The brief or artifact shows dependent steps whose connection is unspecified.",
+        "sufficient": "The task is single-step or the required transitions are specified.",
+        "unknown": "The task's sequencing needs are unclear."
+      },
+      "concept": {
+        "open": "Evidence shows a choice of mechanism is still open and there are no distinguishable candidates.",
+        "alternatives": "Different mechanisms are available; the decisive choice remains open.",
+        "selected": "A direction is specified, chosen, or embodied in a candidate artifact.",
+        "unknown": "No basis to determine whether a direction already exists."
+      },
+      "form": {
+        "absent": "The scoped idea has no inspectable representation yet.",
+        "specified": "An explicit brief or spec gives the content, behavior and form needed for production.",
+        "sketched": "A layout, storyboard or sample makes the decision inspectable.",
+        "usable": "The target behavior can be tried with the available artifact.",
+        "finished": "A production artifact exists for this scope.",
+        "unknown": "The artifact is unavailable or has yet to be inspected."
+      },
+      "check": {
+        "due": "The brief or a live design uncertainty calls for a specific outstanding check.",
+        "passed": "An applicable observation or verification for this revision meets its criterion.",
+        "optional": "No additional evidence is required to deliver the current scope.",
+        "unknown": "Whether a required check has been met is unclear."
+      }
+    },
+    "routing": {
+      "method": "first_matching_row",
+      "rules": [
+        {
+          "id": "R01",
+          "when": {
+            "finding": "conflict"
+          },
+          "to": "work_check",
+          "reason": "Separate incompatible observations before committing to a change."
+        },
+        {
+          "id": "R02",
+          "when": {
+            "finding": "goal_problem"
+          },
+          "to": "work_frame",
+          "reason": "The criterion for judging the design changed."
+        },
+        {
+          "id": "R03",
+          "when": {
+            "finding": "sequence_gap"
+          },
+          "to": "work_canvas",
+          "reason": "A transition or prerequisite breaks."
+        },
+        {
+          "id": "R04",
+          "when": {
+            "finding": "mechanism_failure"
+          },
+          "to": "work_ideate",
+          "reason": "Meeting the criterion requires changing how the intended action is elicited or how usable evidence is obtained."
+        },
+        {
+          "id": "R05",
+          "when": {
+            "finding": "local_mismatch"
+          },
+          "to": "work_revise",
+          "reason": "A bounded repair can use the existing action and evidence to meet the criterion."
+        },
+        {
+          "id": "R06",
+          "when": {
+            "finding": "unknown"
+          },
+          "to": "work_inspect",
+          "reason": "Inspect the reported feedback or identify what remains unknown."
+        },
+        {
+          "id": "R07",
+          "when": {
+            "fit": "met",
+            "check": "due"
+          },
+          "to": "work_check",
+          "reason": "The artifact exists and a required check remains."
+        },
+        {
+          "id": "R08",
+          "when": {
+            "fit": "met",
+            "check": [
+              "passed",
+              "optional"
+            ]
+          },
+          "to": "work_deliver",
+          "reason": "The requested endpoint is present and its required checks are closed."
+        },
+        {
+          "id": "R09",
+          "when": {
+            "fit": [
+              "met",
+              "unknown"
+            ]
+          },
+          "to": "work_inspect",
+          "reason": "Establish whether the existing artifact and checks satisfy the current request."
+        },
+        {
+          "id": "R10",
+          "when": {
+            "target": "brief"
+          },
+          "to": "work_frame",
+          "reason": "The brief itself is the requested output."
+        },
+        {
+          "id": "R11",
+          "when": {
+            "goal": "unknown"
+          },
+          "to": "work_inspect",
+          "reason": "Recover the task or use an explicit provisional assumption before choosing a design mechanism."
+        },
+        {
+          "id": "R12",
+          "when": {
+            "goal": "unclear"
+          },
+          "to": "work_frame",
+          "reason": "The design needs a usable criterion."
+        },
+        {
+          "id": "R13",
+          "when": {
+            "target": "concepts"
+          },
+          "to": "work_ideate",
+          "reason": "The requested output is alternatives, including when an older version already exists."
+        },
+        {
+          "id": "R14",
+          "when": {
+            "target": "canvas"
+          },
+          "to": "work_canvas",
+          "reason": "Map the requested experience."
+        },
+        {
+          "id": "R15",
+          "when": {
+            "sequence": "gap"
+          },
+          "to": "work_canvas",
+          "reason": "An identified missing dependency changes what must be designed."
+        },
+        {
+          "id": "R16",
+          "when": {
+            "concept": "alternatives"
+          },
+          "to": "work_select",
+          "reason": "Compare available candidates before investing in one direction."
+        },
+        {
+          "id": "R17",
+          "when": {
+            "concept": "open"
+          },
+          "to": "work_ideate",
+          "reason": "A mechanism needs to be generated."
+        },
+        {
+          "id": "R18",
+          "when": {
+            "target": "sketch",
+            "concept": "selected"
+          },
+          "to": "work_sketch",
+          "reason": "Make the specified direction inspectable at the requested fidelity."
+        },
+        {
+          "id": "R19",
+          "when": {
+            "check": "due",
+            "form": [
+              "usable",
+              "finished"
+            ]
+          },
+          "to": "work_check",
+          "reason": "The available version can resolve the open question directly."
+        },
+        {
+          "id": "R20",
+          "when": {
+            "target": "prototype",
+            "concept": "selected"
+          },
+          "to": "work_prototype",
+          "reason": "Build the requested trial."
+        },
+        {
+          "id": "R21",
+          "when": {
+            "target": "finished",
+            "form": [
+              "usable",
+              "finished",
+              "specified"
+            ],
+            "concept": "selected"
+          },
+          "to": "work_create",
+          "reason": "Enough of the design is specified for production."
+        },
+        {
+          "id": "R22",
+          "when": {
+            "target": "finished",
+            "form": "sketched",
+            "check": "due"
+          },
+          "to": "work_prototype",
+          "reason": "A trial of the sketched behavior can resolve the outstanding question."
+        },
+        {
+          "id": "R23",
+          "when": {
+            "target": "finished",
+            "form": "sketched",
+            "concept": "selected",
+            "check": [
+              "optional",
+              "passed"
+            ]
+          },
+          "to": "work_create",
+          "reason": "The sketch and goal are sufficient to build the deliverable."
+        },
+        {
+          "id": "R24",
+          "when": {
+            "concept": "selected",
+            "form": "absent"
+          },
+          "to": "work_sketch",
+          "reason": "The next uncertainty can be exposed with a drawing or storyboard."
+        },
+        {
+          "id": "R25",
+          "when": {},
+          "to": "work_inspect",
+          "reason": "Locate the one artifact or fact that would change the route."
+        }
+      ]
+    },
+    "activities": [
+      {
+        "id": "work_inspect",
+        "type": "design activity",
+        "label": "Locate the work",
+        "recognize": "Two different artifact readings would change the next move, or a decisive piece of project evidence is missing.",
+        "act": "Inspect the existing brief, sketch, copy, interaction or feedback at the smallest relevant scope. Name what you can establish. If a missing fact still changes the move, pose one discriminating question or run one reversible comparison.",
+        "output": "Evidence note naming the artifact/version, what it establishes, and the remaining uncertainty.",
+        "case_key": "figma",
+        "frame_id": "figma_628",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_frame",
+        "type": "design activity",
+        "label": "Frame the design problem",
+        "recognize": "The audience, intended action or observable success condition is unclear or has changed.",
+        "act": "Write a one-sentence brief: who begins in what condition, what they should be able to do, and how the difference could be observed. Mark any assumed starting condition.",
+        "output": "A usable brief or a clearly identified unresolved input.",
+        "case_key": "present",
+        "frame_id": "present_680",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_canvas",
+        "type": "design activity",
+        "label": "Map the experience",
+        "recognize": "Individual screens or activities exist, but a dependency, transition, or handoff is missing. A request for a canvas can also start here.",
+        "act": "Lay out the experience as rows: starting state, cue or information, user action, system or teacher response, next state. Add branches where responses change what follows. A single unverified connection is enough to sketch a provisional map.",
+        "output": "An experience canvas with explicit transitions and the riskiest link marked.",
+        "case_key": "plan",
+        "frame_id": "plan_710",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_ideate",
+        "type": "design activity",
+        "label": "Generate alternatives",
+        "recognize": "The task is known, but the mechanism is open or the current mechanism fails the task.",
+        "act": "Produce genuinely different ways a person could achieve the same goal. For each, name the action, the feedback, a constraint and one reason it might fail. Use a relevant case to explain an idea when it fits.",
+        "output": "Alternative concepts that differ in how they work, with a way to choose between them.",
+        "case_key": "figma",
+        "frame_id": "figma_1245",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_select",
+        "type": "design activity",
+        "label": "Choose a concept",
+        "recognize": "There are competing concepts for the same goal and the current deliverable needs a direction.",
+        "act": "Compare the alternatives against the audience’s action and the relevant constraint. Choose provisionally with a concise reason. If the deciding fact is unknown, make the smallest discriminating sketch or check.",
+        "output": "A selected direction and criterion, or a concrete comparison artifact with the unresolved question.",
+        "case_key": "swiggy",
+        "frame_id": "swiggy_1162",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_sketch",
+        "type": "design activity",
+        "label": "Sketch the decision",
+        "recognize": "A direction exists, but the layout, information order, wording or interaction cannot yet be inspected.",
+        "act": "Make a wireframe, annotated thumbnail, storyboard or sample exchange. Show the exact cue, expected action and next state. A text sketch is sufficient when it exposes the question.",
+        "output": "An inspectable sketch at the fidelity needed to judge this choice.",
+        "case_key": "writing",
+        "frame_id": "writing_282",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_prototype",
+        "type": "design activity",
+        "label": "Make it possible to try",
+        "recognize": "A transition or consequence must be experienced, and the current artifact cannot exercise it.",
+        "act": "Build the smallest usable version of the risky step in the available medium. A paper role-play or linked screens may suffice. Supply the input and the response the participant can actually experience.",
+        "output": "A runnable or enactable trial and a concrete task to try.",
+        "case_key": "story",
+        "frame_id": "story_720",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_check",
+        "type": "design activity",
+        "label": "Check the design against the task",
+        "recognize": "An explicit success criterion needs evidence, or reports disagree about the current artifact.",
+        "act": "Choose a check that can resolve the uncertainty. Inspect the artifact for deterministic properties. For human interpretation, supply a neutral task and record the observed action if a participant is available. Identify which claims remain pending.",
+        "output": "A result tied to the artifact version, or a ready-to-run check with the missing observation stated.",
+        "case_key": "phet",
+        "frame_id": "phet_96",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_revise",
+        "type": "design activity",
+        "label": "Revise a specific feature",
+        "recognize": "The current learner action and evidence can support the criterion. The mismatch lies in how a feature presents or uses that evidence.",
+        "act": "Patch the implicated feature, including validation or feedback logic when warranted. Show the old and new versions, and rerun the qualifying attempt and bypass.",
+        "output": "A changed artifact or patch, the feature changed, and a new revision identifier.",
+        "case_key": "butterfly",
+        "frame_id": "butterfly_313",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_create",
+        "type": "design activity",
+        "label": "Create the requested deliverable",
+        "recognize": "The direction is specified well enough to produce the requested output. Any remaining issue is packaging, assembly or production.",
+        "act": "Produce the requested asset in its actual medium where available. Carry through the chosen content, accessibility and interaction constraints. Verify that the delivered file or object opens and contains the intended states.",
+        "output": "The requested asset, its location or inline contents, and the result of a proportionate delivery check.",
+        "case_key": "dive",
+        "frame_id": "dive_326",
+        "provenance": "proposed_workflow"
+      },
+      {
+        "id": "work_deliver",
+        "type": "design activity",
+        "label": "Deliver at the requested scope",
+        "recognize": "The current artifact meets the user’s requested endpoint and required checks are satisfied or explicitly optional.",
+        "act": "Return the artifact and the evidence for completion. Name untested assumptions relevant to reuse. Retain the scope and revision so work can resume when the brief changes.",
+        "output": "A handoff pointing to the actual output and evidence, including any outstanding optional research.",
+        "case_key": "portfolio",
+        "frame_id": "portfolio_1022",
+        "provenance": "proposed_workflow"
+      }
+    ],
+    "location": {
+      "unit": "Track one focus at a time. Assign a primary knowledge node and a work node independently; a project can stay on the same principle while the work moves from sketching to checking.",
+      "method": "Match a project symptom against the principle locator. Cite a project observation. When two nodes fit, keep both as hypotheses, name one discriminating observation, and select an inexpensive reversible move. If the evidence is insufficient, mark the knowledge node unresolved. Re-locate it after the move.",
+      "principle_locator": [
+        {
+          "principle_id": "principle_goal",
+          "project_signal": "The audience or the observable action is disputed.",
+          "discriminating_probe": "Ask two readers what decision this screen asks them to make. If they disagree about the job, frame the goal.",
+          "example_case": "present"
+        },
+        {
+          "principle_id": "principle_hierarchy",
+          "project_signal": "People see the content but start in the wrong place or group the wrong items.",
+          "discriminating_probe": "Ask what they saw first and which label goes with which value. Distinguish entry order from an unknown term.",
+          "example_case": "type1"
+        },
+        {
+          "principle_id": "principle_comparison",
+          "project_signal": "The task requires a difference or invariant that the display makes hard to compare.",
+          "discriminating_probe": "Hold scale and labels constant. If the comparison becomes readable, change the representation.",
+          "example_case": "chart"
+        },
+        {
+          "principle_id": "principle_cue",
+          "project_signal": "The person knows the goal but cannot find the control or predict the response.",
+          "discriminating_probe": "Ask for a prediction before action and check what the artifact visibly does afterward.",
+          "example_case": "fluid"
+        },
+        {
+          "principle_id": "principle_inquiry",
+          "project_signal": "The learner can imitate a move but cannot explain a rule or transfer it.",
+          "discriminating_probe": "Offer a new surface example that preserves the relationship and ask for a prediction.",
+          "example_case": "language"
+        },
+        {
+          "principle_id": "principle_scenario",
+          "project_signal": "The learner can recite the rule but cannot choose a response in context.",
+          "discriminating_probe": "Give a realistic decision with plausible choices and a consequence, then inspect the choice.",
+          "example_case": "library"
+        },
+        {
+          "principle_id": "principle_iteration",
+          "project_signal": "The problem concerns a gap between attempts, or comments do not identify an actionable change.",
+          "discriminating_probe": "Put the prior attempt beside the model and locate one feature a learner could revise.",
+          "example_case": "butterfly"
+        },
+        {
+          "principle_id": "principle_language",
+          "project_signal": "The visual target is noticed but people misread the wording or consequences.",
+          "discriminating_probe": "Ask for a paraphrase and what would happen next. If the visual target was missed entirely, also consider hierarchy.",
+          "example_case": "writing"
+        },
+        {
+          "principle_id": "principle_sequence",
+          "project_signal": "The person can perform the parts but a prerequisite, handoff or next step is missing.",
+          "discriminating_probe": "Find the first transition they cannot explain. Sketch the cue needed at that boundary.",
+          "example_case": "choreo"
+        },
+        {
+          "principle_id": "principle_system",
+          "project_signal": "A familiar pattern fails to transfer between screens, media or examples.",
+          "discriminating_probe": "Show a new member of the same family. Ask how the person recognizes it and what they would do.",
+          "example_case": "olympics"
+        }
+      ]
+    },
+    "handoff": {
+      "focus": "Project component and intended user action",
+      "requested_output": "Endpoint and acceptance criteria",
+      "revision": "Stable artifact/version ID or initial brief",
+      "state": "Values for the eight state fields",
+      "project_evidence": "Decisive field → artifact locator and observed fact",
+      "current_node": "Design activity ID",
+      "rule_id": "Matched routing row, or entry inspection if the target is unknown",
+      "basis": "One concise observable reason for this move",
+      "source_refs": "Relevant case, principle or snapshot IDs where applied",
+      "artifact_produced": "Actual output or resolvable artifact reference",
+      "outcome": "completed | pending_evidence | blocked",
+      "next_node": "Newly evidenced node ID, or null while pending",
+      "transition_evidence": "Changed fact and locator, or missing input",
+      "history": "Prior revision, node and decision, retained across turns",
+      "knowledge_focus": "Primary floor node ID or unresolved, any competing ID and the evidence that distinguishes them."
+    },
+    "return_route": {
+      "probe": "Compare a qualifying attempt with a bypass that misses the scoped criterion. Trace the learner action, the evidence actually available to the decision-maker, and how it is used. Ask whether a specific patch can distinguish the attempts while preserving the required action and the existing evidence path.",
+      "revise": "Use finding=local_mismatch and R05 when the existing action and evidence path can support the criterion and a bounded patch can make the distinction. A patch may change wording, a cue, layout, validation logic, or feedback logic. Name the existing evidence the patch can use and rerun the qualifying attempt and bypass.",
+      "ideate": "Use finding=mechanism_failure and R04 when a bypass and a qualifying attempt are indistinguishable from the evidence the current mechanism can obtain, or when success can bypass the required learner action. If a bounded patch using the existing action and evidence can resolve it, use Revise. Otherwise propose distinct ways to elicit the action or collect usable evidence. Adding a new kind of learner response, new observation, or new required interaction is a mechanism change even if the code change is small.",
+      "uncertain": "If the distinction is uncertain, inspect the evidence path or run a paired probe before editing. For a usable artifact awaiting that probe, keep check=due and use the applicable Check rule. Use R01 when credible observations conflict. Apply R02 and R03 when the underlying issue is the goal or a missing prerequisite or handoff."
+    }
+  },
+  "version": "2.1"
+}
